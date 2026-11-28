@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from src.ingest import build_chunks, clean_text, parse_heading, split_sections
 
 from src.ingest import build_chunks, parse_heading, split_sections
 
@@ -71,3 +72,16 @@ def test_same_heading_in_two_files_gets_two_section_keys(tmp_path):
     keys = [chunk["section_key"] for chunk in chunks]
     assert len(set(keys)) == 2
     assert all("::" in key for key in keys)
+
+
+def test_highlight_attributes_removed_from_fence_openers():
+    markdown = '```Python hl_lines="2"\nx = 1\n```\n\n```\n{ .dockerfile .annotate }\n```'
+    cleaned = clean_text(markdown)
+    assert "hl_lines" not in cleaned
+    assert "{ .dockerfile" not in cleaned
+    assert cleaned.startswith("```Python\n")
+
+
+def test_saved_chunks_have_no_highlight_attributes():
+    for chunk in load_saved_chunks():
+        assert "hl_lines" not in chunk["text"], chunk["chunk_id"]
