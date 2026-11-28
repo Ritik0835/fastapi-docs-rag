@@ -154,7 +154,39 @@ def _overlap_units(units, overlap_words):
 
 def split_long_sections(body, min_words=250, max_words=400, overlap_words=50):
     """Split a section on blank lines into roughly 250-400 word chunks."""
-    units = _paragraph_units(body)
+    units = []
+    for unit in _paragraph_units(body):
+        units.extend(_split_oversized_unit(unit, max_words))
+    chunks = []
+    current = []
+    current_words = 0
+
+def _split_oversized_unit(unit, max_words):
+    """Split one prose unit that is too big, on line boundaries."""
+    if _is_code_unit(unit) or _word_count(unit) <= max_words:
+        return [unit]
+    pieces = []
+    current = []
+    current_words = 0
+    for line in unit.splitlines():
+        line_words = _word_count(line)
+        if current and current_words + line_words > max_words:
+            pieces.append("\n".join(current))
+            current = []
+            current_words = 0
+        current.append(line)
+        current_words += line_words
+    if current:
+        pieces.append("\n".join(current))
+    return pieces
+
+
+def split_long_sections(body, min_words=250, max_words=400, overlap_words=50):
+    """Split a section into roughly 250-400 word chunks, never inside code."""
+    units = []
+    for unit in _paragraph_units(body):
+        units.extend(_split_oversized_unit(unit, max_words))
+
     chunks = []
     current = []
     current_words = 0
@@ -230,9 +262,17 @@ def clean_text(text):
                 fence_marker = marker
                 skip_mermaid = True
                 continue
-            if info and (info.startswith("hl_lines") or info.startswith("{")):
-                # Rule 4: normalize highlight/annotation openers to a plain fence.
-                cleaned.append(marker)
+            if info:
+                parts = info.split()
+                lang = parts[0]
+                if lang.startswith(("hl_lines", "{")):
+                    # Rule 4: drop annotation-only openers to a plain fence.
+                    cleaned.append(marker)
+                elif len(parts) > 1:
+                    # Rule 4: keep the language, drop attributes like hl_lines="2".
+                    cleaned.append(marker + lang)
+                else:
+                    cleaned.append(line)
             else:
                 cleaned.append(line)
             in_fence = True

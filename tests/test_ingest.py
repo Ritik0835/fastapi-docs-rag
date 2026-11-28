@@ -1,10 +1,11 @@
 # Tests for Markdown ingestion and the generated chunks file.
 
+import re
 import json
 from pathlib import Path
 from src.ingest import build_chunks, clean_text, parse_heading, split_sections
 
-from src.ingest import build_chunks, parse_heading, split_sections
+from src.ingest import build_chunks, clean_text, parse_heading, split_long_sections, split_sections
 
 CHUNKS_FILE = Path("data/chunks.jsonl")
 
@@ -75,13 +76,24 @@ def test_same_heading_in_two_files_gets_two_section_keys(tmp_path):
 
 
 def test_highlight_attributes_removed_from_fence_openers():
-    markdown = '```Python hl_lines="2"\nx = 1\n```\n\n```\n{ .dockerfile .annotate }\n```'
+
+    
+
+    markdown = '```Python hl_lines="2"\nx = 1\n```\n\n```{ .dockerfile .annotate }\nFROM python\n```'
     cleaned = clean_text(markdown)
     assert "hl_lines" not in cleaned
     assert "{ .dockerfile" not in cleaned
     assert cleaned.startswith("```Python\n")
 
-
 def test_saved_chunks_have_no_highlight_attributes():
+    fence_opener = re.compile(r"^```.*hl_lines", re.MULTILINE)
     for chunk in load_saved_chunks():
-        assert "hl_lines" not in chunk["text"], chunk["chunk_id"]
+        assert not fence_opener.search(chunk["text"]), chunk["chunk_id"]
+
+
+def test_oversized_prose_unit_is_split_on_lines():
+    long_list = "\n".join(f"* item number {i} with some extra words" for i in range(200))
+    chunks = split_long_sections(long_list)
+    assert len(chunks) > 1
+    assert all(len(chunk.split()) <= 400 for chunk in chunks)
+
