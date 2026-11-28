@@ -103,12 +103,29 @@ def dense_search(query, embeddings, ids, k, model):
     return [ids[position] for position in order]
 
 
+# Built once per process, then reused for every query.
+_CACHE = {}
+
+
+def _get_bm25_index():
+    """Return the BM25 index, building it on first use."""
+    if "bm25" not in _CACHE:
+        _CACHE["bm25"] = bm25_index(load_chunks(CHUNKS_PATH))
+    return _CACHE["bm25"]
+
+
+def _get_dense_index():
+    """Return the saved embeddings and their IDs, loading them on first use."""
+    if "dense" not in _CACHE:
+        _CACHE["dense"] = load_embeddings()
+    return _CACHE["dense"]
+
+
 def search(query, method, k):
     """Search chunks by 'bm25' or 'dense' and return ranked chunk IDs."""
-    chunks = load_chunks(CHUNKS_PATH)
     if method == "bm25":
-        return bm25_search(query, bm25_index(chunks), k)
+        return bm25_search(query, _get_bm25_index(), k)
     if method == "dense":
-        embeddings, ids = load_embeddings()
+        embeddings, ids = _get_dense_index()
         return dense_search(query, embeddings, ids, k, get_model())
     raise ValueError("method must be 'bm25' or 'dense'")
