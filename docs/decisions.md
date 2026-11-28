@@ -35,12 +35,13 @@
 - Reason: A single `.npy` file is simple, fast enough for this corpus, easy to inspect, and needs no extra service.
 - Date: 2026-11-19
 
-## 6. Generator and judge (OPEN)
+## 6. Generator
 
-- Decision: OPEN. Candidates: Groq for the answer generator, and a different provider such as Gemini or Mistral for the independent judge, so the same vendor does not grade its own output. The final choice and its rate limits will be recorded in Phase 2.
-- Alternatives rejected: None finally rejected yet; using the same provider for both roles is currently disfavoured.
-- Reason: Keep the generator and judge independent while avoiding premature provider lock-in. No API keys are stored in this repository.
-- Date: 2026-11-19
+- Decision: Use Groq's API with `openai/gpt-oss-120b` as the answer generator, at temperature 0.
+- Alternatives rejected: `llama-3.3-70b-versatile` (shut down on August 16, 2026, per Groq's deprecation page), and paid providers (the roadmap requires a free tier).
+- Reason: Groq's free tier needs no card and allows 30 requests per minute. Groq's deprecation page lists this model as the recommended replacement.
+- Judge: still open. It will use a different provider from the generator, chosen in Phase 3.
+- Date: 2026-11-28
 
 ## 7. Experiment tracking
 
