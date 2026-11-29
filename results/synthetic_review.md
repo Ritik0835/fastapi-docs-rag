@@ -1,0 +1,1822 @@
+# Synthetic question review
+
+For each item, decide KEEP or DROP.
+
+## 1. syn-042
+
+**Question:** How can I run a FastAPI application locally behind Traefik with a stripped path prefix like /api/v1?
+
+**Section:** advanced/behind-a-proxy.md :: Behind a Proxy > Testing locally with Traefik
+
+**Passage:**
+
+Behind a Proxy > Testing locally with Traefik
+
+You can easily run the experiment locally with a stripped path prefix using [Traefik](https://docs.traefik.io/).
+
+[Download Traefik](https://github.com/traefik/traefik/releases), it's a single binary, you can extract the compressed file and run it directly from the terminal.
+
+Then create a file `traefik.toml` with:
+
+```TOML
+[entryPoints]
+  [entryPoints.http]
+    address = ":9999"
+
+[providers]
+  [providers.file]
+    filename = "routes.toml"
+```
+
+This tells Traefik to listen on port 9999 and to use another file `routes.toml`.
+
+Tip:
+
+We are using port 9999 instead of the standard HTTP port 80 so that you don't have to run it with admin (`sudo`) privileges.
+
+Now create that other file `routes.toml`:
+
+```TOML
+[http]
+  [http.middlewares]
+
+    [http.middlewares.api-stripprefix.stripPrefix]
+      prefixes = ["/api/v1"]
+
+  [http.routers]
+
+    [http.routers.app-http]
+      entryPoints = ["http"]
+      service = "app"
+      rule = "PathPrefix(`/api/v1`)"
+      middlewares = ["api-stripprefix"]
+
+  [http.services]
+
+    [http.services.app]
+      [http.services.app.loadBalancer]
+        [[http.services.app.loadBalancer.servers]]
+          url = "http://127.0.0.1:8000"
+```
+
+This file configures Traefik to use the path prefix `/api/v1`.
+
+And then Traefik will forward its requests to your server running on `http://127.0.0.1:8000`.
+
+Now start Traefik:
+
+```console
+$ ./traefik --configFile=traefik.toml
+
+INFO[0000] Configuration loaded from file: /home/user/awesomeapi/traefik.toml
+```
+
+And now start your app, using the `--root-path` option:
+
+```console
+$ uv run fastapi run main.py --forwarded-allow-ips="*" --root-path /api/v1
+```
+
+---
+
+## 2. syn-259
+
+**Question:** How do I include an additional response with a custom status code and a Pydantic model in a FastAPI endpoint’s OpenAPI schema?
+
+**Section:** advanced/additional-responses.md :: Additional Responses in OpenAPI > Additional Response with `model`
+
+**Passage:**
+
+Additional Responses in OpenAPI > Additional Response with `model`
+
+You can pass to your *path operation decorators* a parameter `responses`.
+
+It receives a `dict`: the keys are status codes for each response (like `200`), and the values are other `dict`s with the information for each of them.
+
+Each of those response `dict`s can have a key `model`, containing a Pydantic model, just like `response_model`.
+
+**FastAPI** will take that model, generate its JSON Schema and include it in the correct place in OpenAPI.
+
+For example, to declare another response with a status code `404` and a Pydantic model `Message`, you can write:
+
+Note:
+
+Keep in mind that you have to return the `JSONResponse` directly.
+
+Note:
+
+The `model` key is not part of OpenAPI.
+
+**FastAPI** will take the Pydantic model from there, generate the JSON Schema, and put it in the correct place.
+
+The correct place is:
+
+* In the key `content`, that has as value another JSON object (`dict`) that contains:
+    * A key with the media type, e.g. `application/json`, that contains as value another JSON object, that contains:
+        * A key `schema`, that has as the value the JSON Schema from the model, here's the correct place.
+            * **FastAPI** adds a reference here to the global JSON Schemas in another place in your OpenAPI instead of including it directly. This way, other applications and clients can use those JSON Schemas directly, provide better code generation tools, etc.
+
+The generated responses in the OpenAPI for this *path operation* will be:
+
+```JSON
+{
+    "responses": {
+        "404": {
+            "description": "Additional Response",
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "#/components/schemas/Message"
+                    }
+                }
+            }
+        },
+        "200": {
+            "description": "Successful Response",
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "#/components/schemas/Item"
+                    }
+                }
+            }
+        },
+        "422": {
+            "description": "Validation Error",
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+The schemas are referenced to another place inside the OpenAPI schema:
+
+---
+
+## 3. syn-028
+
+**Question:** Where are the definitions for custom response models like Message, Item, and validation errors located in the OpenAPI schema generated by FastAPI?
+
+**Section:** advanced/additional-responses.md :: Additional Responses in OpenAPI > Additional Response with `model`
+
+**Passage:**
+
+Additional Responses in OpenAPI > Additional Response with `model`
+
+The schemas are referenced to another place inside the OpenAPI schema:
+
+```JSON
+{
+    "components": {
+        "schemas": {
+            "Message": {
+                "title": "Message",
+                "required": [
+                    "message"
+                ],
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "title": "Message",
+                        "type": "string"
+                    }
+                }
+            },
+            "Item": {
+                "title": "Item",
+                "required": [
+                    "id",
+                    "value"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "Id",
+                        "type": "string"
+                    },
+                    "value": {
+                        "title": "Value",
+                        "type": "string"
+                    }
+                }
+            },
+            "ValidationError": {
+                "title": "ValidationError",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "type": "object",
+                "properties": {
+                    "loc": {
+                        "title": "Location",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "msg": {
+                        "title": "Message",
+                        "type": "string"
+                    },
+                    "type": {
+                        "title": "Error Type",
+                        "type": "string"
+                    }
+                }
+            },
+            "HTTPValidationError": {
+                "title": "HTTPValidationError",
+                "type": "object",
+                "properties": {
+                    "detail": {
+                        "title": "Detail",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+---
+
+## 4. syn-005
+
+**Question:** When should I place `uvicorn.run()` inside an `if __name__ == "__main__":` block in my FastAPI project?
+
+**Section:** tutorial/debugging.md :: Debugging > Call `uvicorn` > About `__name__ == "__main__"`
+
+**Passage:**
+
+Debugging > Call `uvicorn` > About `__name__ == "__main__"`
+
+The main purpose of the `__name__ == "__main__"` is to have some code that is executed when your file is called with:
+
+```console
+$ uv run python myapp.py
+```
+
+but is not called when another file imports it, like in:
+
+```Python
+from myapp import app
+```
+
+#### More details
+
+Let's say your file is named `myapp.py`.
+
+If you run it with:
+
+```console
+$ uv run python myapp.py
+```
+
+then the internal variable `__name__` in your file, created automatically by Python, will have as value the string `"__main__"`.
+
+So, the section:
+
+```Python
+    uvicorn.run(app, host="0.0.0.0", port=8000)
+```
+
+will run.
+
+---
+
+This won't happen if you import that module (file).
+
+So, if you have another file `importer.py` with:
+
+```Python
+from myapp import app
+
+# Some more code
+```
+
+in that case, the automatically created variable `__name__` inside of `myapp.py` will not have the value `"__main__"`.
+
+So, the line:
+
+```Python
+    uvicorn.run(app, host="0.0.0.0", port=8000)
+```
+
+will not be executed.
+
+Note:
+
+For more information, check [the official Python docs](https://docs.python.org/3/library/__main__.html).
+
+---
+
+## 5. syn-197
+
+**Question:** What format should the `scope` form field use when sending multiple OAuth2 scopes in a request?
+
+**Section:** tutorial/security/simple-oauth2.md :: Simple OAuth2 with Password and Bearer > Get the `username` and `password` > `scope`
+
+**Passage:**
+
+Simple OAuth2 with Password and Bearer > Get the `username` and `password` > `scope`
+
+The spec also says that the client can send another form field "`scope`".
+
+The form field name is `scope` (in singular), but it is actually a long string with "scopes" separated by spaces.
+
+Each "scope" is just a string (without spaces).
+
+They are normally used to declare specific security permissions, for example:
+
+* `users:read` or `users:write` are common examples.
+* `instagram_basic` is used by Facebook / Instagram.
+* `https://www.googleapis.com/auth/drive` is used by Google.
+
+Note:
+
+In OAuth2 a "scope" is just a string that declares a specific permission required.
+
+It doesn't matter if it has other characters like `:` or if it is a URL.
+
+Those details are implementation specific.
+
+For OAuth2 they are just strings.
+
+---
+
+## 6. syn-290
+
+**Question:** How do I supply things like secret keys or database URLs to a FastAPI application without hard‑coding them in the code?
+
+**Section:** advanced/settings.md :: Settings and Environment Variables
+
+**Passage:**
+
+Settings and Environment Variables
+
+In many cases your application could need some external settings or configurations, for example secret keys, database credentials, credentials for email services, etc.
+
+Most of these settings are variable (can change), like database URLs. And many could be sensitive, like secrets.
+
+For this reason it's common to provide them in environment variables that are read by the application.
+
+An **environment variable** (also known as an **env var**) is a value that lives outside of the Python code, in the operating system, and can be read by your application and other programs.
+
+You can create an environment variable for a command when you run it. You will see the platform-specific commands below.
+
+Tip:
+
+Read the [Environment Variables guide](https://tiangolo.com/guides/environment-variables/) for a detailed explanation of how environment variables work.
+
+---
+
+## 7. syn-037
+
+**Question:** How can I run multiple FastAPI/Uvicorn workers while keeping only one component listening on the public IP and port?
+
+**Section:** deployment/concepts.md :: Deployments Concepts > Replication - Processes and Memory > Examples of Replication Tools and Strategies
+
+**Passage:**
+
+Deployments Concepts > Replication - Processes and Memory > Examples of Replication Tools and Strategies
+
+There can be several approaches to achieve this, and I'll tell you more about specific strategies in the next chapters, for example when talking about Docker and containers.
+
+The main constraint to consider is that there has to be a **single** component handling the **port** in the **public IP**. And then it has to have a way to **transmit** the communication to the replicated **processes/workers**.
+
+Here are some possible combinations and strategies:
+
+* **Uvicorn** with `--workers`
+    * One Uvicorn **process manager** would listen on the **IP** and **port**, and it would start **multiple Uvicorn worker processes**.
+* **Kubernetes** and other distributed **container systems**
+    * Something in the **Kubernetes** layer would listen on the **IP** and **port**. The replication would be by having **multiple containers**, each with **one Uvicorn process** running.
+* **Cloud services** that handle this for you
+    * The cloud service will probably **handle replication for you**. It would possibly let you define **a process to run**, or a **container image** to use, in any case, it would most probably be **a single Uvicorn process**, and the cloud service would be in charge of replicating it.
+
+Tip:
+
+Don't worry if some of these items about **containers**, Docker, or Kubernetes don't make a lot of sense yet.
+
+I'll tell you more about container images, Docker, Kubernetes, etc. in a future chapter: [FastAPI in Containers - Docker](docker.md).
+
+---
+
+## 8. syn-041
+
+**Question:** Which earlier framework inspired FastAPI to include automatic API documentation?
+
+**Section:** alternatives.md :: Alternatives, Inspiration and Comparisons > Previous tools > [Django REST Framework](https://www.django-rest-framework.org/)
+
+**Passage:**
+
+Alternatives, Inspiration and Comparisons > Previous tools > [Django REST Framework](https://www.django-rest-framework.org/)
+
+Django REST Framework was created to be a flexible toolkit for building Web APIs using Django underneath, to improve its API capabilities.
+
+It is used by many companies including Mozilla, Red Hat and Eventbrite.
+
+It was one of the first examples of **automatic API documentation**, and this was specifically one of the first ideas that inspired "the search for" **FastAPI**.
+
+Note:
+
+Django REST Framework was created by Tom Christie. The same creator of Starlette and Uvicorn, on which **FastAPI** is based.
+
+Inspired **FastAPI** to:
+
+Have an automatic API documentation web user interface.
+
+---
+
+## 9. syn-263
+
+**Question:** How does the `--root-path` option affect the responses of a FastAPI app when it’s accessed directly versus through a Traefik proxy with a path prefix?
+
+**Section:** advanced/behind-a-proxy.md :: Behind a Proxy > Testing locally with Traefik > Check the responses
+
+**Passage:**
+
+Behind a Proxy > Testing locally with Traefik > Check the responses
+
+Now, if you go to the URL with the port for the server: [http://127.0.0.1:8000/app](http://127.0.0.1:8000/app), you will see the normal response:
+
+```JSON
+{
+    "message": "Hello World",
+    "root_path": "/api/v1"
+}
+```
+
+Tip:
+
+Notice that even though you are accessing it at `http://127.0.0.1:8000/app` it shows the `root_path` of `/api/v1`, taken from the option `--root-path`.
+
+And now open the URL with the port for Traefik, including the path prefix: [http://127.0.0.1:9999/api/v1/app](http://127.0.0.1:9999/api/v1/app).
+
+We get the same response:
+
+```JSON
+{
+    "message": "Hello World",
+    "root_path": "/api/v1"
+}
+```
+
+but this time at the URL with the prefix path provided by the proxy: `/api/v1`.
+
+Of course, the idea here is that everyone would access the app through the proxy, so the version with the path prefix `/api/v1` is the "correct" one.
+
+And the version without the path prefix (`http://127.0.0.1:8000/app`), provided by the server directly, would be exclusively for the _proxy_ (Traefik) to access it.
+
+That demonstrates how the Proxy (Traefik) uses the path prefix and how the server uses the `root_path` from the option `--root-path`.
+
+---
+
+## 10. syn-008
+
+**Question:** Will including `APIRouter`s in the main FastAPI app affect request performance?
+
+**Section:** tutorial/bigger-applications.md :: Bigger Applications - Multiple Files > The main `FastAPI` > Include the `APIRouter`s for `users` and `items`
+
+**Passage:**
+
+Bigger Applications - Multiple Files > The main `FastAPI` > Include the `APIRouter`s for `users` and `items`
+
+Now, let's include the `router`s from the submodules `users` and `items`:
+
+Note:
+
+`users.router` contains the `APIRouter` inside of the file `app/routers/users.py`.
+
+And `items.router` contains the `APIRouter` inside of the file `app/routers/items.py`.
+
+With `app.include_router()` we can add each `APIRouter` to the main `FastAPI` application.
+
+It will include all the routes from that router as part of it.
+
+Technical Details:
+
+FastAPI keeps the original `APIRouter` and its `APIRoute`s active when the router is included in the main application.
+
+That means custom `APIRouter` and `APIRoute` subclasses can still participate after the router is included.
+
+Tip:
+
+You don't have to worry about performance when including routers.
+
+This is designed to be lightweight and to avoid adding overhead to each request.
+
+So it won't affect performance. ⚡
+
+---
+
+## 11. syn-220
+
+**Question:** How can I configure FastAPI to reject any cookies that aren't explicitly defined in my request model?
+
+**Section:** tutorial/cookie-param-models.md :: Cookie Parameter Models > Forbid Extra Cookies
+
+**Passage:**
+
+Cookie Parameter Models > Forbid Extra Cookies
+
+In some special use cases (probably not very common), you might want to **restrict** the cookies that you want to receive.
+
+Your API now has the power to control its own <dfn title="This is a joke, just in case. It has nothing to do with cookie consents, but it's funny that even the API can now reject the poor cookies. Have a cookie. 🍪">cookie consent</dfn>. 🤪🍪
+
+You can use Pydantic's model configuration to `forbid` any `extra` fields:
+
+If a client tries to send some **extra cookies**, they will receive an **error** response.
+
+Poor cookie banners with all their effort to get your consent for the <dfn title="This is another joke. Don't pay attention to me. Have some coffee for your cookie. ☕">API to reject it</dfn>. 🍪
+
+For example, if the client tries to send a `santa_tracker` cookie with a value of `good-list-please`, the client will receive an **error** response telling them that the `santa_tracker` <dfn title="Santa disapproves the lack of cookies. 🎅 Okay, no more cookie jokes.">cookie is not allowed</dfn>:
+
+```json
+{
+    "detail": [
+        {
+            "type": "extra_forbidden",
+            "loc": ["cookie", "santa_tracker"],
+            "msg": "Extra inputs are not permitted",
+            "input": "good-list-please",
+        }
+    ]
+}
+```
+
+---
+
+## 12. syn-096
+
+**Question:** How do I create a custom FastAPI response (e.g., HTML or binary) and what arguments can I provide to the Response class?
+
+**Section:** advanced/custom-response.md :: Custom Response - HTML, Stream, File, others > Available responses > `Response`
+
+**Passage:**
+
+Custom Response - HTML, Stream, File, others > Available responses > `Response`
+
+The main `Response` class, all the other responses inherit from it.
+
+You can return it directly.
+
+It accepts the following parameters:
+
+* `content` - A `str` or `bytes`.
+* `status_code` - An `int` HTTP status code.
+* `headers` - A `dict` of strings.
+* `media_type` - A `str` giving the media type. E.g. `"text/html"`.
+
+FastAPI (actually Starlette) will automatically include a Content-Length header. It will also include a Content-Type header, based on the `media_type` and appending a charset for text types.
+
+---
+
+## 13. syn-100
+
+**Question:** How can I set a dependency to be executed for all routes in a FastAPI application?
+
+**Section:** tutorial/dependencies/global-dependencies.md :: Global Dependencies
+
+**Passage:**
+
+Global Dependencies
+
+For some types of applications you might want to add dependencies to the whole application.
+
+Similar to the way you can [add `dependencies` to the *path operation decorators*](dependencies-in-path-operation-decorators.md), you can add them to the `FastAPI` application.
+
+In that case, they will be applied to all the *path operations* in the application:
+
+And all the ideas in the section about [adding `dependencies` to the *path operation decorators*](dependencies-in-path-operation-decorators.md) still apply, but in this case, to all of the *path operations* in the app.
+
+---
+
+## 14. syn-160
+
+**Question:** How does FastAPI serialize Python datetime objects (like `datetime.datetime` and `datetime.date`) when they appear in request or response bodies?
+
+**Section:** tutorial/extra-data-types.md :: Extra Data Types > Other data types
+
+**Passage:**
+
+Extra Data Types > Other data types
+
+Here are some of the additional data types you can use:
+
+* `UUID`:
+    * A standard "Universally Unique Identifier", common as an ID in many databases and systems.
+    * In requests and responses will be represented as a `str`.
+* `datetime.datetime`:
+    * A Python `datetime.datetime`.
+    * In requests and responses will be represented as a `str` in ISO 8601 format, like: `2008-09-15T15:53:00+05:00`.
+* `datetime.date`:
+    * Python `datetime.date`.
+    * In requests and responses will be represented as a `str` in ISO 8601 format, like: `2008-09-15`.
+* `datetime.time`:
+    * A Python `datetime.time`.
+    * In requests and responses will be represented as a `str` in ISO 8601 format, like: `14:23:55.003`.
+* `datetime.timedelta`:
+    * A Python `datetime.timedelta`.
+    * In requests and responses will be represented as a `float` of total seconds.
+    * Pydantic also allows representing it as an "ISO 8601 time diff encoding", [see the docs for more info](https://pydantic.dev/docs/validation/latest/concepts/serialization/#custom-serializers).
+* `frozenset`:
+    * In requests and responses, treated the same as a `set`:
+        * In requests, a list will be read, eliminating duplicates and converting it to a `set`.
+        * In responses, the `set` will be converted to a `list`.
+        * The generated schema will specify that the `set` values are unique (using JSON Schema's `uniqueItems`).
+* `bytes`:
+    * Standard Python `bytes`.
+    * In requests and responses will be treated as `str`.
+    * The generated schema will specify that it's a `str` with `binary` "format".
+* `Decimal`:
+    * Standard Python `Decimal`.
+    * In requests and responses, handled the same as a `float`.
+* You can check all the valid Pydantic data types here: [Pydantic data types](https://pydantic.dev/docs/validation/latest/concepts/types/).
+
+---
+
+## 15. syn-181
+
+**Question:** Where can I find quick “how‑to” guides for specific FastAPI topics, and when should I use them instead of the full tutorial?
+
+**Section:** how-to/index.md :: How To - Recipes
+
+**Passage:**
+
+How To - Recipes
+
+Here you will see different recipes or "how to" guides for **several topics**.
+
+Most of these ideas would be more or less **independent**, and in most cases you should only need to study them if they apply directly to **your project**.
+
+If something seems interesting and useful to your project, go ahead and check it, but otherwise, you might probably just skip them.
+
+Tip:
+
+If you want to **learn FastAPI** in a structured way (recommended), go and read the [Tutorial - User Guide](../tutorial/index.md) chapter by chapter instead.
+
+---
+
+## 16. syn-104
+
+**Question:** When should I use `async def` versus a regular `def` for my FastAPI route functions?
+
+**Section:** async.md :: Concurrency and async / await > In a hurry?
+
+**Passage:**
+
+Concurrency and async / await > In a hurry?
+
+<abbr title="too long; didn't read">TL;DR:</abbr>
+
+If you are using third party libraries that tell you to call them with `await`, like:
+
+```Python
+results = await some_library()
+```
+
+Then, declare your *path operation functions* with `async def` like:
+
+```Python
+@app.get("/")
+async def read_results():
+    results = await some_library()
+    return results
+```
+
+Note:
+
+You can only use `await` inside of functions created with `async def`.
+
+---
+
+If you are using a third party library that communicates with something (a database, an API, the file system, etc.) and doesn't have support for using `await`, (this is currently the case for most database libraries), then declare your *path operation functions* as normally, with just `def`, like:
+
+```Python
+@app.get("/")
+def results():
+    results = some_library()
+    return results
+```
+
+---
+
+If your application (somehow) doesn't have to communicate with anything else and wait for it to respond, use `async def`, even if you don't need to use `await` inside.
+
+---
+
+If you just don't know, use normal `def`.
+
+---
+
+**Note**: You can mix `def` and `async def` in your *path operation functions* as much as you need and define each one using the best option for you. FastAPI will do the right thing with them.
+
+Anyway, in any of the cases above, FastAPI will still work asynchronously and be extremely fast.
+
+But by following the steps above, it will be able to do some performance optimizations.
+
+---
+
+## 17. syn-252
+
+**Question:** How can I declare a cookie parameter in a FastAPI endpoint, and why doesn’t the Swagger UI send the cookie value when I try the request?
+
+**Section:** tutorial/cookie-params.md :: Cookie Parameters > Declare `Cookie` parameters
+
+**Passage:**
+
+Cookie Parameters > Declare `Cookie` parameters
+
+Then declare the cookie parameters using the same structure as with `Path` and `Query`.
+
+You can define the default value as well as all the extra validation or annotation parameters:
+
+Technical Details:
+
+`Cookie` is a "sister" class of `Path` and `Query`. It also inherits from the same common `Param` class.
+
+But remember that when you import `Query`, `Path`, `Cookie` and others from `fastapi`, those are actually functions that return special classes.
+
+Note:
+
+To declare cookies, you need to use `Cookie`, because otherwise the parameters would be interpreted as query parameters.
+
+Note:
+
+Have in mind that, as **browsers handle cookies** in special ways and behind the scenes, they **don't** easily allow **JavaScript** to touch them.
+
+If you go to the **API docs UI** at `/docs` you will be able to see the **documentation** for cookies for your *path operations*.
+
+But even if you **fill the data** and click "Execute", because the docs UI works with **JavaScript**, the cookies won't be sent, and you will see an **error** message as if you didn't write any values.
+
+---
+
+## 18. syn-087
+
+**Question:** How can I construct a callback URL in FastAPI that incorporates both a query‑parameter value and a field from the request body using OpenAPI callback expressions?
+
+**Section:** advanced/openapi-callbacks.md :: OpenAPI Callbacks > Write the callback documentation code > The callback path expression
+
+**Passage:**
+
+OpenAPI Callbacks > Write the callback documentation code > The callback path expression
+
+The callback *path* can have an [OpenAPI 3 expression](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md#key-expression) that can contain parts of the original request sent to *your API*.
+
+In this case, it's the `str`:
+
+```Python
+"{$callback_url}/invoices/{$request.body.id}"
+```
+
+So, if your API user (the external developer) sends a request to *your API* to:
+
+```
+https://yourapi.com/invoices/?callback_url=https://www.external.org/events
+```
+
+with a JSON body of:
+
+```JSON
+{
+    "id": "2expen51ve",
+    "customer": "Mr. Richie Rich",
+    "total": "9999"
+}
+```
+
+then *your API* will process the invoice, and at some point later, send a callback request to the `callback_url` (the *external API*):
+
+```
+https://www.external.org/events/invoices/2expen51ve
+```
+
+with a JSON body containing something like:
+
+```JSON
+{
+    "description": "Payment celebration",
+    "paid": true
+}
+```
+
+and it would expect a response from that *external API* with a JSON body like:
+
+```JSON
+{
+    "ok": true
+}
+```
+
+Tip:
+
+Notice how the callback URL used contains the URL received as a query parameter in `callback_url` (`https://www.external.org/events`) and also the invoice `id` from inside of the JSON body (`2expen51ve`).
+
+---
+
+## 19. syn-145
+
+**Question:** How can I include custom extra information in a FastAPI field so that it shows up in the generated JSON/OpenAPI schema?
+
+**Section:** tutorial/body-fields.md :: Body - Fields > Add extra information
+
+**Passage:**
+
+Body - Fields > Add extra information
+
+You can declare extra information with `json_schema_extra` in `Field`, `Query`, `Body`, etc. And it will be included in the generated JSON Schema.
+
+You will learn more about adding extra information later in the docs, when learning to declare examples.
+
+Warning:
+
+Extra keys passed in `json_schema_extra` will also be present in the resulting OpenAPI schema for your application.
+As these keys may not necessarily be part of the OpenAPI specification, some OpenAPI tools, for example [the OpenAPI validator](https://validator.swagger.io/), may not work with your generated schema.
+
+---
+
+## 20. syn-035
+
+**Question:** How can I merge multiple form‑data models in FastAPI, and what impact does each model’s `extra` setting have on fields that belong to other models?
+
+**Section:** tutorial/request-form-models.md :: Form Models > Combine Form Models
+
+**Passage:**
+
+Form Models > Combine Form Models
+
+You can combine multiple form models with individual `Form` parameters.
+
+The client sends `name`, `tags`, and `token` as form fields. Each model validates the form fields independently.
+
+Each model's `extra` configuration applies to all form fields, including fields and files declared in other parameters or dependencies. With `extra="forbid"`, any field outside that model is rejected. With `extra="allow"`, those fields are included as model extras.
+
+If multiple declarations use the same form field name, each validates that field's value. Use compatible types and constraints for shared fields so the OpenAPI schema can describe them consistently.
+
+---
+
+## 21. syn-241
+
+**Question:** What are the main factors I need to consider when deciding how to deploy my FastAPI application?
+
+**Section:** deployment/concepts.md :: Deployments Concepts > Recap
+
+**Passage:**
+
+Deployments Concepts > Recap
+
+You have been reading here some of the main concepts that you would probably need to keep in mind when deciding how to deploy your application:
+
+* Security - HTTPS
+* Running on startup
+* Restarts
+* Replication (the number of processes running)
+* Memory
+* Previous steps before starting
+
+Understanding these ideas and how to apply them should give you the intuition necessary to take any decisions when configuring and tweaking your deployments. 🤓
+
+In the next sections, I'll give you more concrete examples of possible strategies you can follow. 🚀
+
+---
+
+## 22. syn-084
+
+**Question:** How does FastAPI determine which OAuth2 scopes to check in a dependency when a path operation and its sub‑dependencies each declare different scopes?
+
+**Section:** advanced/security/oauth2-scopes.md :: OAuth2 scopes > Dependency tree and scopes
+
+**Passage:**
+
+OAuth2 scopes > Dependency tree and scopes
+
+Let's review again this dependency tree and the scopes.
+
+As the `get_current_active_user` dependency has `get_current_user` as a sub-dependency, the scope `"me"` declared at `get_current_active_user` will be included in the list of required scopes in the `security_scopes.scopes` passed to `get_current_user`.
+
+The *path operation* itself also declares a scope, `"items"`, so this will also be in the list of `security_scopes.scopes` passed to `get_current_user`.
+
+Here's what the hierarchy of dependencies and scopes looks like:
+
+* The *path operation* `read_own_items` has:
+    * Required scopes `["items"]` with the dependency:
+    * `get_current_active_user`:
+        *  The dependency function `get_current_active_user` has:
+            * Required scopes `["me"]` with the dependency:
+            * `get_current_user`:
+                * The dependency function `get_current_user` has:
+                    * No scopes required by itself.
+                    * A dependency using `oauth2_scheme`.
+                    * A `security_scopes` parameter of type `SecurityScopes`:
+                        * This `security_scopes` parameter has a property `scopes` with a `list` containing all these scopes declared above, so:
+                            * `security_scopes.scopes` will contain `["me", "items"]` for the *path operation* `read_own_items`.
+                            * `security_scopes.scopes` will contain `["me"]` for the *path operation* `read_users_me`, because it is declared in the dependency `get_current_active_user`.
+                            * `security_scopes.scopes` will contain `[]` (nothing) for the *path operation* `read_system_status`, because it didn't declare any `Security` with `scopes`, and its dependency, `get_current_user`, doesn't declare any `scopes` either.
+
+Tip:
+
+The important and "magic" thing here is that `get_current_user` will have a different list of `scopes` to check for each *path operation*.
+
+All depending on the `scopes` declared in each *path operation* and each dependency in the dependency tree for that specific *path operation*.
+
+---
+
+## 23. syn-121
+
+**Question:** How do I define multiple example values for a request parameter or body in FastAPI versions before the `openapi_examples` field was introduced?
+
+**Section:** tutorial/schema-extra-example.md :: Declare Request Example Data > Technical Details
+
+**Passage:**
+
+Declare Request Example Data > Technical Details
+
+Tip:
+
+If you are already using **FastAPI** version **0.99.0 or above**, you can probably **skip** these details.
+
+They are more relevant for older versions, before OpenAPI 3.1.0 was available.
+
+You can consider this a brief OpenAPI and JSON Schema **history lesson**. 🤓
+
+Warning:
+
+These are very technical details about the standards **JSON Schema** and **OpenAPI**.
+
+If the ideas above already work for you, that might be enough, and you probably don't need these details, feel free to skip them.
+
+Before OpenAPI 3.1.0, OpenAPI used an older and modified version of **JSON Schema**.
+
+JSON Schema didn't have `examples`, so OpenAPI added its own `example` field to its own modified version.
+
+OpenAPI also added `example` and `examples` fields to other parts of the specification:
+
+* [`Parameter Object` (in the specification)](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md#parameter-object) that was used by FastAPI's:
+    * `Path()`
+    * `Query()`
+    * `Header()`
+    * `Cookie()`
+* [`Request Body Object`, in the field `content`, on the `Media Type Object` (in the specification)](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md#media-type-object) that was used by FastAPI's:
+    * `Body()`
+    * `File()`
+    * `Form()`
+
+Note:
+
+This old OpenAPI-specific `examples` parameter is now `openapi_examples` since FastAPI `0.103.0`.
+
+---
+
+## 24. syn-075
+
+**Question:** How do I apply `Annotated` to a FastAPI query parameter that should accept either a string or `None`?
+
+**Section:** tutorial/query-params-str-validations.md :: Query Parameters and String Validations > Use `Annotated` in the type for the `q` parameter
+
+**Passage:**
+
+Query Parameters and String Validations > Use `Annotated` in the type for the `q` parameter
+
+Remember I told you before that `Annotated` can be used to add metadata to your parameters in the [Python Types Intro](../python-types.md#type-hints-with-metadata-annotations)?
+
+Now it's the time to use it with FastAPI. 🚀
+
+We had this type annotation:
+
+```Python
+q: str | None = None
+```
+
+What we will do is wrap that with `Annotated`, so it becomes:
+
+```Python
+q: Annotated[str | None] = None
+```
+
+Both of those versions mean the same thing, `q` is a parameter that can be a `str` or `None`, and by default, it is `None`.
+
+Now let's jump to the fun stuff. 🎉
+
+---
+
+## 25. syn-086
+
+**Question:** How can I transition a FastAPI project from Pydantic v1 to v2 step‑by‑step without breaking the existing code?
+
+**Section:** how-to/migrate-from-pydantic-v1-to-pydantic-v2.md :: Migrate from Pydantic v1 to Pydantic v2 > Pydantic v1 in v2 > Migrate in steps
+
+**Passage:**
+
+Migrate from Pydantic v1 to Pydantic v2 > Pydantic v1 in v2 > Migrate in steps
+
+Warning:
+
+The gradual migration using both Pydantic v1 and v2 models in the same app described below only works in **FastAPI 0.119.0 to 0.127.x**. It was removed in **FastAPI 0.128.0**, the latest versions require **Pydantic v2** models.
+
+Tip:
+
+First try with `bump-pydantic`, if your tests pass and that works, then you're done in one command. ✨
+
+If `bump-pydantic` doesn't work for your use case, you can use the support for both Pydantic v1 and v2 models in the same app to do the migration to Pydantic v2 gradually.
+
+You could first upgrade Pydantic to use the latest version 2, and change the imports to use `pydantic.v1` for all your models.
+
+Then, you can start migrating your models from Pydantic v1 to v2 in groups, in gradual steps. 🚶
+
+---
+
+## 26. syn-189
+
+**Question:** What’s the best way to read a file‑like object in a FastAPI route without blocking the event loop?
+
+**Section:** advanced/stream-data.md :: Stream Data > A Custom `PNGStreamingResponse` > Files and Async
+
+**Passage:**
+
+Stream Data > A Custom `PNGStreamingResponse` > Files and Async
+
+In most cases, file-like objects are not compatible with async and await by default.
+
+For example, they don't have an `await file.read()`, or `async for chunk in file`.
+
+And in many cases, reading them would be a blocking operation (that could block the event loop), because they are read from disk or from the network.
+
+Note:
+
+The example above is actually an exception, because the `io.BytesIO` object is already in memory, so reading it won't block anything.
+
+But in many cases reading a file or a file-like object would block.
+
+To avoid blocking the event loop, you can simply declare the *path operation function* with regular `def` instead of `async def`, that way FastAPI will run it on a threadpool worker, to avoid blocking the main loop.
+
+Tip:
+
+If you need to call blocking code from inside of an async function, or an async function from inside of a blocking function, you could use [Asyncer](https://asyncer.tiangolo.com), a sibling library to FastAPI.
+
+---
+
+## 27. syn-118
+
+**Question:** Should HTTPS be configured inside the FastAPI Docker image, or can it be managed externally by another service?
+
+**Section:** deployment/docker.md :: FastAPI in Containers - Docker > HTTPS
+
+**Passage:**
+
+FastAPI in Containers - Docker > HTTPS
+
+If we focus just on the **container image** for a FastAPI application (and later the running **container**), HTTPS normally would be handled **externally** by another tool.
+
+It could be another container, for example with [Traefik](https://traefik.io/), handling **HTTPS** and **automatic** acquisition of **certificates**.
+
+Tip:
+
+Traefik has integrations with Docker, Kubernetes, and others, so it's very easy to set up and configure HTTPS for your containers with it.
+
+Alternatively, HTTPS could be handled by a cloud provider as one of their services (while still running the application in a container).
+
+---
+
+## 28. syn-083
+
+**Question:** What does the `tokenUrl` argument do when initializing `OAuth2PasswordBearer` in FastAPI, and how should I set it?
+
+**Section:** tutorial/security/first-steps.md :: Security - First Steps > **FastAPI**'s `OAuth2PasswordBearer`
+
+**Passage:**
+
+Security - First Steps > **FastAPI**'s `OAuth2PasswordBearer`
+
+**FastAPI** provides several tools, at different levels of abstraction, to implement these security features.
+
+In this example we are going to use **OAuth2**, with the **Password** flow, using a **Bearer** token. We do that using the `OAuth2PasswordBearer` class.
+
+Note:
+
+A "bearer" token is not the only option.
+
+But it's the best one for our use case.
+
+And it might be the best for most use cases, unless you are an OAuth2 expert and know exactly why there's another option that better suits your needs.
+
+In that case, **FastAPI** also provides you with the tools to build it.
+
+When we create an instance of the `OAuth2PasswordBearer` class we pass in the `tokenUrl` parameter. This parameter contains the URL that the client (the frontend running in the user's browser) will use to send the `username` and `password` in order to get a token.
+
+Tip:
+
+Here `tokenUrl="token"` refers to a relative URL `token` that we haven't created yet. As it's a relative URL, it's equivalent to `./token`.
+
+Because we are using a relative URL, if your API was located at `https://example.com/`, then it would refer to `https://example.com/token`. But if your API was located at `https://example.com/api/v1/`, then it would refer to `https://example.com/api/v1/token`.
+
+Using a relative URL is important to make sure your application keeps working even in an advanced use case like [Behind a Proxy](../../advanced/behind-a-proxy.md).
+
+This parameter doesn't create that endpoint / *path operation*, but declares that the URL `/token` will be the one that the client should use to get the token. That information is used in OpenAPI, and then in the interactive API documentation systems.
+
+We will soon also create the actual path operation.
+
+Note:
+
+If you are a very strict "Pythonista" you might dislike the style of the parameter name `tokenUrl` instead of `token_url`.
+
+That's because it is using the same name as in the OpenAPI spec. So that if you need to investigate more about any of these security schemes you can just copy and paste it to find more information about it.
+
+The `oauth2_scheme` variable is an instance of `OAuth2PasswordBearer`, but it is also a "callable".
+
+It could be called as:
+
+```Python
+oauth2_scheme(some, parameters)
+```
+
+So, it can be used with `Depends`.
+
+---
+
+## 29. syn-213
+
+**Question:** How can I disable FastAPI’s automatic conversion of underscores to hyphens in header parameter names?
+
+**Section:** tutorial/header-param-models.md :: Header Parameter Models > Disable Convert Underscores
+
+**Passage:**
+
+Header Parameter Models > Disable Convert Underscores
+
+The same way as with regular header parameters, when you have underscore characters in the parameter names, they are **automatically converted to hyphens**.
+
+For example, if you have a header parameter `save_data` in the code, the expected HTTP header will be `save-data`, and it will show up like that in the docs.
+
+If for some reason you need to disable this automatic conversion, you can do it as well for Pydantic models for header parameters.
+
+Warning:
+
+Before setting `convert_underscores` to `False`, bear in mind that some HTTP proxies and servers disallow the usage of headers with underscores.
+
+---
+
+## 30. syn-258
+
+**Question:** How can I return a redirect in FastAPI and optionally set a different HTTP status code?
+
+**Section:** advanced/custom-response.md :: Custom Response - HTML, Stream, File, others > Available responses > `RedirectResponse`
+
+**Passage:**
+
+Custom Response - HTML, Stream, File, others > Available responses > `RedirectResponse`
+
+Returns an HTTP redirect. Uses a 307 status code (Temporary Redirect) by default.
+
+You can return a `RedirectResponse` directly:
+
+---
+
+Or you can use it in the `response_class` parameter:
+
+If you do that, then you can return the URL directly from your *path operation* function.
+
+In this case, the `status_code` used will be the default one for the `RedirectResponse`, which is `307`.
+
+---
+
+You can also use the `status_code` parameter combined with the `response_class` parameter:
+
+---
+
+## 31. syn-291
+
+**Question:** How should I format the command‑line argument to tell uvicorn which FastAPI instance to run?
+
+**Section:** deployment/manually.md :: Run a Server Manually > Run the Server Program
+
+**Passage:**
+
+Run a Server Manually > Run the Server Program
+
+If you installed an ASGI server manually, you would normally need to pass an import string in a special format for it to import your FastAPI application:
+
+```console
+$ uv run uvicorn main:app --host 0.0.0.0 --port 80
+
+<span style="color: green;">INFO</span>:     Uvicorn running on http://0.0.0.0:80 (Press CTRL+C to quit)
+```
+
+Note:
+
+The command `uvicorn main:app` refers to:
+
+* `main`: the file `main.py` (the Python "module").
+* `app`: the object created inside of `main.py` with the line `app = FastAPI()`.
+
+It is equivalent to:
+
+```Python
+from main import app
+```
+
+Each alternative ASGI server program would have a similar command, you can read more in their respective documentation.
+
+Warning:
+
+Uvicorn and other servers support a `--reload` option that is useful during development.
+
+The `--reload` option consumes much more resources, is more unstable, etc.
+
+It helps a lot during **development**, but you **shouldn't** use it in **production**.
+
+---
+
+## 32. syn-165
+
+**Question:** How can I verify that my application still works correctly after upgrading FastAPI to a newer version?
+
+**Section:** deployment/versions.md :: About FastAPI versions > Upgrading the FastAPI versions
+
+**Passage:**
+
+About FastAPI versions > Upgrading the FastAPI versions
+
+You should add tests for your app.
+
+With **FastAPI** it's very easy (thanks to Starlette), check the docs: [Testing](../tutorial/testing.md)
+
+After you have tests, then you can upgrade the **FastAPI** version to a more recent one, and make sure that all your code is working correctly by running your tests.
+
+If everything is working, or after you make the necessary changes, and all your tests are passing, then you can pin your `fastapi` to that new recent version.
+
+---
+
+## 33. syn-212
+
+**Question:** How can I set up FastAPI so it automatically knows where my app object is without having to specify the file path every time I run the command?
+
+**Section:** tutorial/bigger-applications.md :: Bigger Applications - Multiple Files > Configure the `entrypoint` in `pyproject.toml`
+
+**Passage:**
+
+Bigger Applications - Multiple Files > Configure the `entrypoint` in `pyproject.toml`
+
+As your FastAPI `app` object lives in `app/main.py`, you can configure the `entrypoint` in your `pyproject.toml` file like this:
+
+```toml
+[tool.fastapi]
+entrypoint = "app.main:app"
+```
+
+that is equivalent to importing like:
+
+```python
+from app.main import app
+```
+
+That way the `fastapi` command will know where to find your app.
+
+Note:
+
+You could also pass the path to the command, like:
+
+```console
+$ uv run fastapi dev app/main.py
+```
+
+But you would have to remember to pass the correct path every time you call the `fastapi` command.
+
+Additionally, other tools might not be able to find it, for example the [VS Code Extension](../editor-support.md) or [FastAPI Cloud](https://fastapicloud.com), so it is recommended to use the `entrypoint` in `pyproject.toml`.
+
+---
+
+## 34. syn-071
+
+**Question:** How does the `extra` setting on each header model affect headers that are defined in other models or dependencies when combining multiple header parameter models?
+
+**Section:** tutorial/header-param-models.md :: Header Parameter Models > Combine Parameter Models
+
+**Passage:**
+
+Header Parameter Models > Combine Parameter Models
+
+You can combine multiple header parameter models with individual header parameters and dependencies. Each model is extracted and validated independently, as explained for [query parameter models](query-param-models.md#combine-parameter-models).
+
+Each model's `extra` configuration applies to all header parameters, including those declared in other models or dependencies. With `extra="forbid"`, any header outside that model is rejected. With `extra="allow"`, those headers are included as model extras.
+
+Each model uses its own `Header(convert_underscores=...)` setting, both when reading the request and when generating OpenAPI. Explicit field aliases remain literal header names.
+
+---
+
+## 35. syn-054
+
+**Question:** How can I make FastAPI require the request body to be wrapped in a top‑level key (e.g., “item”) when I only have one Pydantic model as a body parameter?
+
+**Section:** tutorial/body-multiple-params.md :: Body - Multiple Parameters > Embed a single body parameter
+
+**Passage:**
+
+Body - Multiple Parameters > Embed a single body parameter
+
+Let's say you only have a single `item` body parameter from a Pydantic model `Item`.
+
+By default, **FastAPI** will then expect its body directly.
+
+But if you want it to expect a JSON with a key `item` and inside of it the model contents, as it does when you declare extra body parameters, you can use the special `Body` parameter `embed`:
+
+```Python
+item: Annotated[Item, Body(embed=True)]
+```
+
+as in:
+
+In this case **FastAPI** will expect a body like:
+
+```JSON
+{
+    "item": {
+        "name": "Foo",
+        "description": "The pretender",
+        "price": 42.0,
+        "tax": 3.2
+    }
+}
+```
+
+instead of:
+
+```JSON
+{
+    "name": "Foo",
+    "description": "The pretender",
+    "price": 42.0,
+    "tax": 3.2
+}
+```
+
+---
+
+## 36. syn-257
+
+**Question:** How can I configure FastAPI to use a single schema for both request input and response output instead of generating separate ones?
+
+**Section:** how-to/separate-openapi-schemas.md :: Separate OpenAPI Schemas for Input and Output or Not > Do not Separate Schemas
+
+**Passage:**
+
+Separate OpenAPI Schemas for Input and Output or Not > Do not Separate Schemas
+
+Now, there are some cases where you might want to have the **same schema for input and output**.
+
+Probably the main use case for this is if you already have some autogenerated client code/SDKs and you don't want to update all the autogenerated client code/SDKs yet, you probably will want to do it at some point, but maybe not right now.
+
+In that case, you can disable this feature in **FastAPI**, with the parameter `separate_input_output_schemas=False`.
+
+Note:
+
+Support for `separate_input_output_schemas` was added in FastAPI `0.102.0`. 🤓
+
+---
+
+## 37. syn-144
+
+**Question:** How can I host the Swagger UI and ReDoc JavaScript/CSS files myself instead of using the default CDN in FastAPI?
+
+**Section:** how-to/custom-docs-ui-assets.md :: Custom Docs UI Static Assets (Self-Hosting)
+
+**Passage:**
+
+Custom Docs UI Static Assets (Self-Hosting)
+
+The API docs use **Swagger UI** and **ReDoc**, and each of those need some JavaScript and CSS files.
+
+By default, those files are served from a <abbr title="Content Delivery Network: A service, normally composed of several servers, that provides static files, like JavaScript and CSS. It's commonly used to serve those files from the server closer to the client, improving performance.">CDN</abbr>.
+
+But it's possible to customize it, you can set a specific CDN, or serve the files yourself.
+
+---
+
+## 38. syn-120
+
+**Question:** How can I create a secure secret key and set up the necessary variables and functions to generate JWT access tokens in FastAPI?
+
+**Section:** tutorial/security/oauth2-jwt.md :: OAuth2 with Password (and hashing), Bearer with JWT tokens > Handle JWT tokens
+
+**Passage:**
+
+OAuth2 with Password (and hashing), Bearer with JWT tokens > Handle JWT tokens
+
+Import the modules installed.
+
+Create a random secret key that will be used to sign the JWT tokens.
+
+To generate a secure random secret key use the command:
+
+```console
+$ openssl rand -hex 32
+
+09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7
+```
+
+And copy the output to the variable `SECRET_KEY` (don't use the one in the example).
+
+Create a variable `ALGORITHM` with the algorithm used to sign the JWT token and set it to `"HS256"`.
+
+Create a variable for the expiration of the token.
+
+Define a Pydantic Model that will be used in the token endpoint for the response.
+
+Create a utility function to generate a new access token.
+
+---
+
+## 39. syn-059
+
+**Question:** In FastAPI 0.118.0, when a route returns a StreamingResponse, does the cleanup code of a `yield`‑based dependency run before the response is sent or only after it finishes sending?
+
+**Section:** advanced/advanced-dependencies.md :: Advanced Dependencies > Dependencies with `yield`, `HTTPException`, `except` and Background Tasks > Dependencies with `yield` and `StreamingResponse`, Technical Details
+
+**Passage:**
+
+Advanced Dependencies > Dependencies with `yield`, `HTTPException`, `except` and Background Tasks > Dependencies with `yield` and `StreamingResponse`, Technical Details
+
+Before FastAPI 0.118.0, if you used a dependency with `yield`, it would run the exit code after the *path operation function* returned but right before sending the response.
+
+The intention was to avoid holding resources for longer than necessary, waiting for the response to travel through the network.
+
+This change also meant that if you returned a `StreamingResponse`, the exit code of the dependency with `yield` would have been already run.
+
+For example, if you had a database session in a dependency with `yield`, the `StreamingResponse` would not be able to use that session while streaming data because the session would have already been closed in the exit code after `yield`.
+
+This behavior was reverted in 0.118.0, to make the exit code after `yield` be executed after the response is sent.
+
+Note:
+
+As you will see below, this is very similar to the behavior before version 0.106.0, but with several improvements and bug fixes for corner cases.
+
+#### Use Cases with Early Exit Code
+
+There are some use cases with specific conditions that could benefit from the old behavior of running the exit code of dependencies with `yield` before sending the response.
+
+For example, imagine you have code that uses a database session in a dependency with `yield` only to verify a user, but the database session is never used again in the *path operation function*, only in the dependency, **and** the response takes a long time to be sent, like a `StreamingResponse` that sends data slowly, but for some reason doesn't use the database.
+
+In this case, the database session would be held until the response is finished being sent, but if you don't use it, then it wouldn't be necessary to hold it.
+
+Here's how it could look:
+
+The exit code, the automatic closing of the `Session` in:
+
+...would be run after the response finishes sending the slow data:
+
+But as `generate_stream()` doesn't use the database session, it is not really necessary to keep the session open while sending the response.
+
+If you have this specific use case using SQLModel (or SQLAlchemy), you could explicitly close the session after you don't need it anymore:
+
+That way the session would release the database connection, so other requests could use it.
+
+---
+
+## 40. syn-186
+
+**Question:** Can I use regular Python dataclasses with FastAPI to handle request validation and generate documentation?
+
+**Section:** advanced/dataclasses.md :: Using Dataclasses
+
+**Passage:**
+
+Using Dataclasses
+
+FastAPI is built on top of **Pydantic**, and I have been showing you how to use Pydantic models to declare requests and responses.
+
+But FastAPI also supports using [`dataclasses`](https://docs.python.org/3/library/dataclasses.html) the same way:
+
+This is still supported thanks to **Pydantic**, as it has [internal support for `dataclasses`](https://pydantic.dev/docs/validation/latest/concepts/dataclasses/#usage-of-stdlib-dataclasses-with-basemodel).
+
+So, even with the code above that doesn't use Pydantic explicitly, FastAPI is using Pydantic to convert those standard dataclasses to Pydantic's own flavor of dataclasses.
+
+And of course, it supports the same:
+
+* data validation
+* data serialization
+* data documentation, etc.
+
+This works the same way as with Pydantic models. And it is actually achieved in the same way underneath, using Pydantic.
+
+Note:
+
+Keep in mind that dataclasses can't do everything Pydantic models can do.
+
+So, you might still need to use Pydantic models.
+
+But if you have a bunch of dataclasses lying around, this is a nice trick to use them to power a web API using FastAPI. 🤓
+
+---
+
+## 41. syn-208
+
+**Question:** What environment variable does `fastapi dev` set automatically, and what are its default values?
+
+**Section:** fastapi-cli.md :: FastAPI CLI > `fastapi dev`
+
+**Passage:**
+
+FastAPI CLI > `fastapi dev`
+
+Running `fastapi dev` initiates development mode.
+
+By default, **auto-reload** is enabled, automatically reloading the server when you make changes to your code. This is resource-intensive and could be less stable than when it's disabled. You should only use it for development. It also listens on the IP address `127.0.0.1`, which is the IP for your machine to communicate with itself alone (`localhost`).
+
+Before importing your app, `fastapi dev` sets the `FASTAPI_ENV` environment variable to `development`. If `FASTAPI_ENV` is already set, its existing value is preserved. This lets app startup code choose development-friendly behavior while allowing you to provide an app-specific environment such as `staging`.
+
+The conventional `FASTAPI_ENV` values are `development` and `production`. `fastapi run` currently leaves `FASTAPI_ENV` unchanged, so set it explicitly if your app needs to detect production mode.
+
+---
+
+## 42. syn-254
+
+**Question:** Which FastAPI versions still support Pydantic v1 or the `pydantic.v1` compatibility layer?
+
+**Section:** how-to/migrate-from-pydantic-v1-to-pydantic-v2.md :: Migrate from Pydantic v1 to Pydantic v2
+
+**Passage:**
+
+Migrate from Pydantic v1 to Pydantic v2
+
+If you have an old FastAPI app, you might be using Pydantic version 1.
+
+FastAPI version 0.100.0 had support for either Pydantic v1 or v2. It would use whichever you had installed.
+
+FastAPI version 0.119.0 introduced partial support for Pydantic v1 from inside of Pydantic v2 (as `pydantic.v1`), to facilitate the migration to v2.
+
+FastAPI 0.126.0 dropped support for Pydantic v1, while still supporting `pydantic.v1` for a little while.
+
+FastAPI 0.128.0 dropped support for `pydantic.v1` as well, so the latest versions of FastAPI require Pydantic v2.
+
+Warning:
+
+The Pydantic team stopped support for Pydantic v1 for the latest versions of Python, starting with **Python 3.14**.
+
+This includes `pydantic.v1`, which is no longer supported in Python 3.14 and above.
+
+If you want to use the latest features of Python, you will need to make sure you use Pydantic v2.
+
+If you have an old FastAPI app with Pydantic v1, here I'll show you how to migrate it to Pydantic v2, and the **features in FastAPI 0.119.0** to help you with a gradual migration.
+
+---
+
+## 43. syn-066
+
+**Question:** Can I use the same Pydantic model objects from a FastAPI request directly for database operations and then return them to the client without additional conversion?
+
+**Section:** features.md :: Features > Pydantic features
+
+**Passage:**
+
+Features > Pydantic features
+
+**FastAPI** is fully compatible with (and based on) [**Pydantic**](https://pydantic.dev/docs/). So, any additional Pydantic code you have, will also work.
+
+Including external libraries also based on Pydantic, such as <abbr title="Object-Relational Mapper">ORM</abbr>s and <abbr title="Object-Document Mapper">ODM</abbr>s for databases.
+
+This also means that in many cases you can pass the same object you get from a request **directly to the database**, as everything is validated automatically.
+
+The same applies the other way around, in many cases you can just pass the object you get from the database **directly to the client**.
+
+With **FastAPI** you get all of **Pydantic**'s features (as FastAPI is based on Pydantic for all the data handling):
+
+* **No brainfuck**:
+    * No new schema definition micro-language to learn.
+    * If you know Python types you know how to use Pydantic.
+* Plays nicely with your **<abbr title="Integrated Development Environment: similar to a code editor">IDE</abbr>/<dfn title="A program that checks for code errors">linter</dfn>/brain**:
+    * Because pydantic data structures are just instances of classes you define; auto-completion, linting, mypy and your intuition should all work properly with your validated data.
+* Validate **complex structures**:
+    * Use of hierarchical Pydantic models, Python `typing`’s `List` and `Dict`, etc.
+    * And validators allow complex data schemas to be clearly and easily defined, checked and documented as JSON Schema.
+    * You can have deeply **nested JSON** objects and have them all validated and annotated.
+* **Extensible**:
+    * Pydantic allows custom data types to be defined or you can extend validation with methods on a model decorated with the validator decorator.
+* 100% test coverage.
+
+---
+
+## 44. syn-055
+
+**Question:** Can I implement OAuth2 with JWT in FastAPI using standard libraries like PyJWT without being forced into a specific database or data model?
+
+**Section:** tutorial/security/oauth2-jwt.md :: OAuth2 with Password (and hashing), Bearer with JWT tokens > Recap
+
+**Passage:**
+
+OAuth2 with Password (and hashing), Bearer with JWT tokens > Recap
+
+With what you have seen up to now, you can set up a secure **FastAPI** application using standards like OAuth2 and JWT.
+
+In almost any framework handling the security becomes a rather complex subject quite quickly.
+
+Many packages that simplify it a lot have to make many compromises with the data model, database, and available features. And some of these packages that simplify things too much actually have security flaws underneath.
+
+---
+
+**FastAPI** doesn't make any compromise with any database, data model or tool.
+
+It gives you all the flexibility to choose the ones that fit your project the best.
+
+And you can use directly many well maintained and widely used packages like `pwdlib` and `PyJWT`, because **FastAPI** doesn't require any complex mechanisms to integrate external packages.
+
+But it provides you the tools to simplify the process as much as possible without compromising flexibility, robustness, or security.
+
+And you can use and implement secure, standard protocols, like OAuth2 in a relatively simple way.
+
+You can learn more in the **Advanced User Guide** about how to use OAuth2 "scopes", for a more fine-grained permission system, following these same standards. OAuth2 with scopes is the mechanism used by many big authentication providers, like Facebook, Google, GitHub, Microsoft, X (Twitter), etc. to authorize third party applications to interact with their APIs on behalf of their users.
+
+---
+
+## 45. syn-076
+
+**Question:** How can I quickly test a FastAPI WebSocket endpoint using just a simple HTML page?
+
+**Section:** advanced/websockets.md :: WebSockets > WebSockets client > In production
+
+**Passage:**
+
+WebSockets > WebSockets client > In production
+
+In your production system, you probably have a frontend created with a modern framework like React, Vue.js or Angular.
+
+And to communicate using WebSockets with your backend you would probably use your frontend's utilities.
+
+Or you might have a native mobile application that communicates with your WebSocket backend directly, in native code.
+
+Or you might have any other way to communicate with the WebSocket endpoint.
+
+---
+
+But for this example, we'll use a very simple HTML document with some JavaScript, all inside a long string.
+
+This, of course, is not optimal and you wouldn't use it for production.
+
+In production you would have one of the options above.
+
+But it's the simplest way to focus on the server-side of WebSockets and have a working example:
+
+---
+
+## 46. syn-130
+
+**Question:** Which FastAPI class should I import and declare in a path operation to work directly with the raw request object?
+
+**Section:** reference/request.md :: `Request` class
+
+**Passage:**
+
+`Request` class
+
+You can declare a parameter in a *path operation function* or dependency to be of type `Request` and then you can access the raw request object directly, without any validation, etc.
+
+Read more about it in the [FastAPI docs about using Request directly](https://fastapi.tiangolo.com/advanced/using-request-directly/)
+
+You can import it directly from `fastapi`:
+
+```python
+from fastapi import Request
+```
+
+Tip:
+
+When you want to define dependencies that should be compatible with both HTTP and WebSockets, you can define a parameter that takes an `HTTPConnection` instead of a `Request` or a `WebSocket`.
+
+---
+
+## 47. syn-058
+
+**Question:** Should output model fields be marked as required in the OpenAPI schema even when they can have a null value?
+
+**Section:** how-to/separate-openapi-schemas.md :: Separate OpenAPI Schemas for Input and Output or Not > Pydantic Models for Input and Output > Model for Output Response Data
+
+**Passage:**
+
+Separate OpenAPI Schemas for Input and Output or Not > Pydantic Models for Input and Output > Model for Output Response Data
+
+If you interact with the docs and check the response, even though the code didn't add anything in one of the `description` fields, the JSON response contains the default value (`null`):
+
+<div class="screenshot">
+
+This means that it will **always have a value**, it's just that sometimes the value could be `None` (or `null` in JSON).
+
+That means that clients using your API don't have to check if the value exists or not, they can **assume the field will always be there**, but just that in some cases it will have the default value of `None`.
+
+The way to describe this in OpenAPI, is to mark that field as **required**, because it will always be there.
+
+Because of that, the JSON Schema for a model can be different depending on if it's used for **input or output**:
+
+* for **input** the `description` will **not be required**
+* for **output** it will be **required** (and possibly `None`, or in JSON terms, `null`)
+
+---
+
+## 48. syn-246
+
+**Question:** How does FastAPI guarantee that the cleanup (post‑yield) code of nested dependencies runs in the proper order?
+
+**Section:** tutorial/dependencies/dependencies-with-yield.md :: Dependencies with yield > Sub-dependencies with `yield`
+
+**Passage:**
+
+Dependencies with yield > Sub-dependencies with `yield`
+
+You can have sub-dependencies and "trees" of sub-dependencies of any size and shape, and any or all of them can use `yield`.
+
+**FastAPI** will make sure that the "exit code" in each dependency with `yield` is run in the correct order.
+
+For example, `dependency_c` can have a dependency on `dependency_b`, and `dependency_b` on `dependency_a`:
+
+And all of them can use `yield`.
+
+In this case `dependency_c`, to execute its exit code, needs the value from `dependency_b` (here named `dep_b`) to still be available.
+
+And, in turn, `dependency_b` needs the value from `dependency_a` (here named `dep_a`) to be available for its exit code.
+
+The same way, you could have some dependencies with `yield` and some other dependencies with `return`, and have some of those depend on some of the others.
+
+And you could have a single dependency that requires several other dependencies with `yield`, etc.
+
+You can have any combinations of dependencies that you want.
+
+**FastAPI** will make sure everything is run in the correct order.
+
+Technical Details:
+
+This works thanks to Python's [Context Managers](https://docs.python.org/3/library/contextlib.html).
+
+**FastAPI** uses them internally to achieve this.
+
+---
+
+## 49. syn-193
+
+**Question:** How does FastAPI treat function arguments that aren't part of the path—are they interpreted as query parameters and automatically converted to the declared Python types?
+
+**Section:** tutorial/query-params.md :: Query Parameters
+
+**Passage:**
+
+Query Parameters
+
+When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as "query" parameters.
+
+The query is the set of key-value pairs that go after the `?` in a URL, separated by `&` characters.
+
+For example, in the URL:
+
+```
+http://127.0.0.1:8000/items/?skip=0&limit=10
+```
+
+...the query parameters are:
+
+* `skip`: with a value of `0`
+* `limit`: with a value of `10`
+
+As they are part of the URL, they are "naturally" strings.
+
+But when you declare them with Python types (in the example above, as `int`), they are converted to that type and validated against it.
+
+All the same processes that apply to path parameters also apply to query parameters:
+
+* Editor support (obviously)
+* Data <dfn title="converting the string that comes from an HTTP request into Python data">"parsing"</dfn>
+* Data validation
+* Automatic documentation
+
+---
+
+## 50. syn-206
+
+**Question:** Why doesn't the FastAPI `/docs` UI send the cookie values I enter when I click “Execute”?
+
+**Section:** tutorial/cookie-param-models.md :: Cookie Parameter Models > Check the Docs
+
+**Passage:**
+
+Cookie Parameter Models > Check the Docs
+
+You can see the defined cookies in the docs UI at `/docs`:
+
+<div class="screenshot">
+
+Note:
+
+Have in mind that, as **browsers handle cookies** in special ways and behind the scenes, they **don't** easily allow **JavaScript** to touch them.
+
+If you go to the **API docs UI** at `/docs` you will be able to see the **documentation** for cookies for your *path operations*.
+
+But even if you **fill the data** and click "Execute", because the docs UI works with **JavaScript**, the cookies won't be sent, and you will see an **error** message as if you didn't write any values.
+
+---
