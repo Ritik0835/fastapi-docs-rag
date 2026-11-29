@@ -1,0 +1,205 @@
+[
+  {
+    "question": "How do I declare an optional query parameter with a default of None?",
+    "answer": "Declare the parameter with a union that includes `None` and give it a default value of `None`. For example:\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\ndef read_items(q: str | None = None):\n    return {\"q\": q}\n```\n\nThe `| None` makes the type optional, and the `= None` sets the default to `None`, so the query parameter is not required. [4] Additionally, you could achieve the same effect explicitly with `Query`:\n\n```python\nfrom fastapi import Query\n\n@app.get(\"/items/\")\ndef read_items(q: str | None = Query(default=None)):\n    ...\n```\n\nBoth approaches declare an optional query parameter whose default value is `None`. [5]",
+    "refused": false,
+    "citations": [
+      {
+        "chunk_id": "tutorial/query-params.md#2",
+        "source_path": "tutorial/query-params.md",
+        "heading_path": "Query Parameters > Optional parameters"
+      },
+      {
+        "chunk_id": "tutorial/query-params-str-validations.md#5",
+        "source_path": "tutorial/query-params-str-validations.md",
+        "heading_path": "Query Parameters and String Validations > Alternative (old): `Query` as the default value"
+      }
+    ],
+    "citations_failed": false,
+    "latency_ms": 1347.4
+  },
+  {
+    "question": "How do I validate the type of a path parameter?",
+    "answer": "I couldn't find this in the FastAPI docs.",
+    "refused": true,
+    "citations": [],
+    "citations_failed": false,
+    "latency_ms": 921.2
+  },
+  {
+    "question": "What is response_model used for?",
+    "answer": "The `response_model` parameter tells FastAPI which Pydantic model (or other type) should be used to describe and validate the data returned by a path operation [2].  \nFastAPI uses the declared `response_model` to generate the OpenAPI response schema, documentation, and automatic client code [2].  \nWhen a `response_model` is provided it takes priority over the function’s return‑type annotation, so FastAPI validates and filters the output according to the model regardless of the annotated return type [1].  \nThe model is applied to convert the returned object to the declared shape, filtering out any extra fields for security and ensuring the response matches the schema [2].  \nIf a `response_model` is declared, FastAPI bypasses the earlier `jsonable_encoder` step and uses the model directly to produce the response content [3].  \nThe `response_model` also enforces that the returned value matches the model, raising an error if, for example, `None` is returned when the model does not allow it [5].",
+    "refused": false,
+    "citations": [
+      {
+        "chunk_id": "tutorial/response-model.md#2",
+        "source_path": "tutorial/response-model.md",
+        "heading_path": "Response Model - Return Type > `response_model` Parameter > `response_model` Priority"
+      },
+      {
+        "chunk_id": "tutorial/response-model.md#1",
+        "source_path": "tutorial/response-model.md",
+        "heading_path": "Response Model - Return Type > `response_model` Parameter"
+      },
+      {
+        "chunk_id": "release-notes.md#773",
+        "source_path": "release-notes.md",
+        "heading_path": "Release Notes > 0.30.0 (2019-06-20)"
+      },
+      {
+        "chunk_id": "release-notes.md#614",
+        "source_path": "release-notes.md",
+        "heading_path": "Release Notes > 0.80.0 (2022-08-23) > Breaking Changes - Fixes"
+      }
+    ],
+    "citations_failed": false,
+    "latency_ms": 4200.3
+  },
+  {
+    "question": "How does dependency injection work with Depends?",
+    "answer": "FastAPI’s **Depends** tells the framework that a path‑operation function needs something else to be executed first, and that the result of that execution should be passed into the operation as a parameter.  \n\n* When a request matches a path and an HTTP method, FastAPI calls the corresponding path‑operation function **automatically** – you never invoke it yourself [1].  \n* By adding a parameter of type `Depends(some_dependency)`, you declare that the operation **depends** on `some_dependency`. FastAPI will resolve that dependency **before** calling the operation, run the dependency (which can be a function, a class, or even an instance), and inject whatever it returns as the value of the parameter [1][3].  \n* The dependency can be an instance, so FastAPI calls it just like a regular callable, e.g. `checker(q=\"somequery\")`, and the returned value becomes the argument (`fixed_content_included` in the example) passed to the path‑operation function [2].  \n\nIn short, `Depends` registers a callable as a prerequisite; FastAPI executes that callable, captures its return value, and supplies it to the endpoint function, handling all the wiring for you. [1][3][2]",
+    "refused": false,
+    "citations": [
+      {
+        "chunk_id": "tutorial/dependencies/index.md#8",
+        "source_path": "tutorial/dependencies/index.md",
+        "heading_path": "Dependencies > Simple usage"
+      },
+      {
+        "chunk_id": "advanced/advanced-dependencies.md#4",
+        "source_path": "advanced/advanced-dependencies.md",
+        "heading_path": "Advanced Dependencies > Use the instance as a dependency"
+      },
+      {
+        "chunk_id": "tutorial/dependencies/index.md#1",
+        "source_path": "tutorial/dependencies/index.md",
+        "heading_path": "Dependencies > What is \"Dependency Injection\""
+      }
+    ],
+    "citations_failed": false,
+    "latency_ms": 1740.3
+  },
+  {
+    "question": "How do I run a task in the background after sending the response?",
+    "answer": "Define a regular `def` (or `async def`) function that contains the code you want to run later, such as writing to a file or sending an email [3].  \nAdd a `BackgroundTasks` parameter to your path operation function (or to a dependency) and register the function with `background_tasks.add_task(your_function, *args)` [1][5].  \nFastAPI will return the HTTP response to the client first and then execute all the registered background tasks after the response has been sent [5][2].",
+    "refused": false,
+    "citations": [
+      {
+        "chunk_id": "tutorial/background-tasks.md#4",
+        "source_path": "tutorial/background-tasks.md",
+        "heading_path": "Background Tasks > Dependency Injection"
+      },
+      {
+        "chunk_id": "advanced/opentelemetry.md#7",
+        "source_path": "advanced/opentelemetry.md",
+        "heading_path": "OpenTelemetry > Customize telemetry > Trace request operations"
+      },
+      {
+        "chunk_id": "tutorial/background-tasks.md#2",
+        "source_path": "tutorial/background-tasks.md",
+        "heading_path": "Background Tasks > Create a task function"
+      },
+      {
+        "chunk_id": "tutorial/background-tasks.md#0",
+        "source_path": "tutorial/background-tasks.md",
+        "heading_path": "Background Tasks"
+      }
+    ],
+    "citations_failed": false,
+    "latency_ms": 3174.9
+  },
+  {
+    "question": "How do I upload a file?",
+    "answer": "To upload a file with FastAPI, declare a path‑operation parameter of type `UploadFile`.  \nIf the file should be optional, give the parameter a default value of `None` using normal type annotations — FastAPI will then accept the file when it’s sent in a multipart/form‑data request, otherwise the parameter will be `None` [1].  \n\nWhen the request is processed, FastAPI reads the uploaded file through the `UploadFile` object; its contents count toward the request‑body size limit, and the file can be streamed to disk as it grows [4].",
+    "refused": false,
+    "citations": [
+      {
+        "chunk_id": "tutorial/request-files.md#6",
+        "source_path": "tutorial/request-files.md",
+        "heading_path": "Request Files > Optional File Upload"
+      },
+      {
+        "chunk_id": "advanced/request-body-limits.md#1",
+        "source_path": "advanced/request-body-limits.md",
+        "heading_path": "Request Body Limits > What counts toward the limit?"
+      }
+    ],
+    "citations_failed": false,
+    "latency_ms": 1536.4
+  },
+  {
+    "question": "How do I enable CORS in my app?",
+    "answer": "To enable Cross‑Origin Resource Sharing (CORS) you add the **`CORSMiddleware`** to the FastAPI application with `app.add_middleware()`.  \nThe FastAPI docs point out that CORS is handled with the `CORSMiddleware` and that the generic way to attach any ASGI middleware—including CORS—is via `app.add_middleware()` [1][5].\n\n**Typical setup**\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\n# Allow requests from the specified origins (e.g., a frontend running on localhost:3000)\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\"],   # or [\"*\"] to allow all origins\n    allow_credentials=True,\n    allow_methods=[\"*\"],                       # GET, POST, PUT, DELETE, etc.\n    allow_headers=[\"*\"],                       # any custom headers\n)\n```\n\n1. **Import** `CORSMiddleware` from `fastapi.middleware.cors`.  \n2. **Call** `app.add_middleware()` with `CORSMiddleware` as the first argument.  \n3. **Pass** the desired CORS options (`allow_origins`, `allow_credentials`, `allow_methods`, `allow_headers`) as keyword arguments.\n\nThis registers the middleware so that every incoming request is processed by `CORSMiddleware`, enabling the configured CORS behavior for your FastAPI app.",
+    "refused": false,
+    "citations": [
+      {
+        "chunk_id": "advanced/middleware.md#0",
+        "source_path": "advanced/middleware.md",
+        "heading_path": "Advanced Middleware"
+      },
+      {
+        "chunk_id": "advanced/middleware.md#1",
+        "source_path": "advanced/middleware.md",
+        "heading_path": "Advanced Middleware > Adding ASGI middlewares"
+      }
+    ],
+    "citations_failed": false,
+    "latency_ms": 1347.6
+  },
+  {
+    "question": "How do I add JWT authentication with OAuth2?",
+    "answer": "To add JWT‑based authentication in a FastAPI app you can use the built‑in OAuth2 utilities that FastAPI provides and issue a signed JWT token that the client sends back in the `Authorization: Bearer <token>` header.\n\n**1. Choose the OAuth2 flow** – For a typical “login with username + password” scenario FastAPI recommends the **OAuth2 “password” flow** (the tutorial that covers it is the one you’ll find under *OAuth2 with Password (and hashing)*). This flow is designed for applications that you control and can safely collect the user’s credentials [3].\n\n**2. Declare the security scheme** – FastAPI ships a reusable class `OAuth2PasswordBearer` (found in `fastapi.security.oauth2`). Declaring an instance of it tells FastAPI to expect a JWT token in the `Authorization: Bearer` header and automatically adds the corresponding OpenAPI security definition [4].\n\n```python\nfrom fastapi import Depends, FastAPI\nfrom fastapi.security import OAuth2PasswordBearer\n\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")   # ← token endpoint\napp = FastAPI()\n```\n\n**3. Create a token endpoint** – Implement a `/token` route that receives the user’s `username` and `password`, validates them (e.g., against a database), and then **creates a JWT token**. FastAPI does not impose any particular JWT library, but the docs mention that you can safely use popular packages such as `PyJWT` because FastAPI does not require any special integration [5].\n\n```python\nfrom datetime import datetime, timedelta\nimport jwt  # PyJWT\nfrom fastapi import HTTPException, status\n\nSECRET_KEY = \"your-secret-key\"\nALGORITHM = \"HS256\"\nACCESS_TOKEN_EXPIRE_MINUTES = 30\n\ndef create_access_token(data: dict, expires_delta: timedelta | None = None):\n    to_encode = data.copy()\n    expire = datetime.utcnow() + (expires_delta or timedelta(minutes=15))\n    to_encode.update({\"exp\": expire})\n    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)\n\n@app.post(\"/token\")\nasync def login(form_data: OAuth2PasswordRequestForm = Depends()):\n    user = authenticate_user(form_data.username, form_data.password)\n    if not user:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Incorrect username or password\",\n        )\n    access_token = create_access_token({\"sub\": user.username})\n    return {\"access_token\": access_token, \"token_type\": \"bearer\"}\n```\n\n**4. Protect routes with the JWT** – Add a dependency that extracts the token using the `oauth2_scheme` instance, decodes the JWT, and verifies its claims. Any route that includes this dependency will require a valid JWT [1].\n\n```python\nfrom fastapi import Security\n\ndef get_current_user(token: str = Depends(oauth2_scheme)):\n    try:\n        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])\n        username: str = payload.get(\"sub\")\n        if username is None:\n            raise credentials_exception\n        # retrieve user from DB if needed\n        return username\n    except jwt.PyJWTError:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Could not validate credentials\",\n        )\n\n@app.get(\"/users/me\")\nasync def read_current_user(current_user: str = Depends(get_current_user)):\n    return {\"username\": current_user}\n```\n\n**5. (Optional) Use scopes for fine‑grained permissions** – OAuth2 “scopes” let you embed a set of permissions inside the JWT token. FastAPI supports",
+    "refused": false,
+    "citations": [
+      {
+        "chunk_id": "features.md#7",
+        "source_path": "features.md",
+        "heading_path": "Features > FastAPI features > Security and authentication"
+      },
+      {
+        "chunk_id": "tutorial/security/index.md#6",
+        "source_path": "tutorial/security/index.md",
+        "heading_path": "Security > OpenAPI"
+      },
+      {
+        "chunk_id": "advanced/security/oauth2-scopes.md#13",
+        "source_path": "advanced/security/oauth2-scopes.md",
+        "heading_path": "OAuth2 scopes > About third party integrations"
+      },
+      {
+        "chunk_id": "tutorial/security/oauth2-jwt.md#13",
+        "source_path": "tutorial/security/oauth2-jwt.md",
+        "heading_path": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Recap"
+      }
+    ],
+    "citations_failed": false,
+    "latency_ms": 2969.8
+  },
+  {
+    "question": "How do I receive a Pydantic model as a request body?",
+    "answer": "I couldn't find this in the FastAPI docs.",
+    "refused": true,
+    "citations": [],
+    "citations_failed": false,
+    "latency_ms": 1310.9
+  },
+  {
+    "question": "How do I run code on application startup and shutdown?",
+    "answer": "You run code on startup / shutdown by defining a **lifespan** function for the `FastAPI` app.  \n\n```python\nfrom fastapi import FastAPI\n\nasync def lifespan(app: FastAPI):\n    # code here runs **before** the app starts handling requests\n    load_expensive_model()          # e.g. put model in a dict\n    yield                           # <-- FastAPI will serve requests now\n    # code here runs **after** the app stops handling requests\n    unload_model()                  # e.g. free memory / GPU\n\napp = FastAPI(lifespan=lifespan)\n```\n\n* Anything placed **before** the `yield` is executed during the **startup** phase.  \n* Anything placed **after** the `yield` is executed during the **shutdown** phase, allowing you to release resources such as memory or GPU [1].\n\nThe `lifespan` approach is the **recommended** way; if you provide a `lifespan` parameter, the older `startup` and `shutdown` event handlers are ignored, so you should not mix the two methods [2].\n\n(If you needed the deprecated alternative, you could register `@app.on_event(\"startup\")` and `@app.on_event(\"shutdown\")` functions, but the modern and preferred solution is the `lifespan` parameter.)",
+    "refused": false,
+    "citations": [
+      {
+        "chunk_id": "advanced/events.md#2",
+        "source_path": "advanced/events.md",
+        "heading_path": "Lifespan Events > Lifespan"
+      },
+      {
+        "chunk_id": "advanced/events.md#5",
+        "source_path": "advanced/events.md",
+        "heading_path": "Lifespan Events > Alternative Events (deprecated)"
+      }
+    ],
+    "citations_failed": false,
+    "latency_ms": 1435.2
+  }
+]
