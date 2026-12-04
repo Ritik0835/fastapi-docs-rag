@@ -17,7 +17,7 @@ ITEMS = [
             "tutorial/dependencies/dependencies-with-yield.md :: Dependencies with yield > Execution of dependencies with `yield`",
         ],
         "answer_key": [
-            "By default, code after yield runs after the response is sent; with scope='function' it runs before the response",           
+            "By default, code after yield runs after the response is sent; with scope='function' it runs before the response",
             "The dependency's value is available inside the path operation",
         ],
     },
@@ -51,8 +51,57 @@ ITEMS = [
             "Setting use_cache=False makes FastAPI call the dependency again",
         ],
     },
+    {
+        "number": 11348,
+        "gold_sections": [
+            "tutorial/handling-errors.md :: Handling Errors > Install custom exception handlers",
+        ],
+        "answer_key": [
+            "Register a handler for an exception class with the @app.exception_handler() decorator",
+            "The handler receives the request and the exception and returns a response",
+        ],
+    },
+    {
+        "number": 11309,
+        "gold_sections": [
+            "tutorial/request-files.md :: Request Files > Define `File` Parameters",
+        ],
+        "answer_key": [
+            "Declaring a bytes parameter makes FastAPI read the file and pass its contents as bytes",
+            "UploadFile has advantages over bytes, such as a spooled file", 
+       ],
+    },
+    {
+        "number": 12051,
+        "gold_sections": [
+            "tutorial/request-files.md :: Request Files > Multiple File Uploads",
+        ],
+        "answer_key": [
+            "Declare a list of UploadFile to accept multiple files",
+            "A list of bytes is also possible for multiple files",
+        ],
+    },
+    {
+        "number": 11445,
+        "gold_sections": [
+            "advanced/async-tests.md :: Async Tests > Example",
+        ],
+        "answer_key": [
+            "Async tests use pytest.mark.anyio",
+            "Requests are sent with an HTTPX AsyncClient",
+        ],
+    },
+    {
+        "number": 11690,
+        "gold_sections": [
+            "tutorial/dependencies/classes-as-dependencies.md :: Classes as Dependencies > What makes a dependency",
+        ],
+        "answer_key": [
+            "A class can be used as a dependency",
+            "FastAPI calls the class to create an instance, which is passed to the path operation function",
+        ],
+    },
 ]
-
 
 def main():
     candidates = {r["number"]: r for r in json.loads(CANDIDATES.read_text(encoding="utf-8"))}
