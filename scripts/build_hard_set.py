@@ -1,0 +1,93 @@
+# Build data/eval/hard.jsonl from hand-picked GitHub questions.
+# Question text is copied from results/discussion_candidates.json.
+# Every gold section key is checked against data/chunks.jsonl before writing.
+
+import json
+from pathlib import Path
+
+CANDIDATES = Path("results/discussion_candidates.json")
+CHUNKS = Path("data/chunks.jsonl")
+OUTPUT = Path("data/eval/hard.jsonl")
+
+# Batch 1 decisions. Facts are drafted from the docs; check them before grading.
+ITEMS = [
+    {
+        "number": 11937,
+        "gold_sections": [
+            "tutorial/dependencies/dependencies-with-yield.md :: Dependencies with yield > Execution of dependencies with `yield`",
+        ],
+        "answer_key": [
+            "By default, code after yield runs after the response is sent; with scope='function' it runs before the response",           
+            "The dependency's value is available inside the path operation",
+        ],
+    },
+    {
+        "number": 12015,
+        "gold_sections": [
+            "tutorial/dependencies/dependencies-in-path-operation-decorators.md :: Dependencies in path operation decorators > Add `dependencies` to the *path operation decorator*",
+        ],
+        "answer_key": [
+            "Use the dependencies list in the path operation decorator",
+            "Dependency return values are not passed to the path operation function",
+        ],
+    },
+    {
+        "number": 12247,
+        "gold_sections": [
+            "advanced/response-change-status-code.md :: Response - Change Status Code > Use a `Response` parameter",
+        ],
+        "answer_key": [
+            "Declare a Response parameter in the path operation function",
+            "Set status_code on that Response object to change the status",
+        ],
+    },
+    {
+        "number": 11332,
+        "gold_sections": [
+            "tutorial/dependencies/sub-dependencies.md :: Sub-dependencies > Using the same dependency multiple times",
+        ],
+        "answer_key": [
+            "Within one request, the dependency's value is cached and reused",
+            "Setting use_cache=False makes FastAPI call the dependency again",
+        ],
+    },
+]
+
+
+def main():
+    candidates = {r["number"]: r for r in json.loads(CANDIDATES.read_text(encoding="utf-8"))}
+    known_keys = {json.loads(line)["section_key"] for line in CHUNKS.read_text(encoding="utf-8").splitlines() if line.strip()}
+
+    rows, problems = [], []
+    for index, item in enumerate(ITEMS, start=1):
+        number = item["number"]
+        if number not in candidates:
+            problems.append(f"#{number}: not in candidates file")
+            continue
+        for key in item["gold_sections"]:
+            if key not in known_keys:
+                problems.append(f"#{number}: gold key not found in corpus: {key}")
+        rows.append({
+            "id": f"hard-{index:03d}",
+            "question": candidates[number]["question"],
+            "gold_sections": item["gold_sections"],
+            "answer_key": item["answer_key"],
+            "source": candidates[number]["url"],
+        })
+
+    if problems:
+        print("NOT WRITTEN. Fix these first:")
+        for p in problems:
+            print("  ", p)
+        return
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    with OUTPUT.open("w", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"Wrote {len(rows)} questions to {OUTPUT}")
+
+
+if __name__ == "__main__":
+    main()
+
