@@ -68,8 +68,8 @@ ITEMS = [
         ],
         "answer_key": [
             "Declaring a bytes parameter makes FastAPI read the file and pass its contents as bytes",
-            "UploadFile has advantages over bytes, such as a spooled file", 
-       ],
+            "UploadFile has advantages over bytes, such as a spooled file",
+        ],
     },
     {
         "number": 12051,
@@ -99,6 +99,56 @@ ITEMS = [
         "answer_key": [
             "A class can be used as a dependency",
             "FastAPI calls the class to create an instance, which is passed to the path operation function",
+        ],
+    },
+    {
+        "number": 12493,
+        "gold_sections": [
+            "tutorial/cors.md :: CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+        ],
+        "answer_key": [
+            "Add CORSMiddleware to the app",
+            "allow_origins lists the origins allowed to make cross-origin requests",
+        ],
+    },
+    {
+        "number": 11872,
+        "gold_sections": [
+            "advanced/events.md :: Lifespan Events > Lifespan",
+        ],
+        "answer_key": [
+            "Startup and shutdown code go in a lifespan async context manager",
+            "Code after yield runs at shutdown",
+        ],
+    },
+    {
+        "number": 11706,
+        "gold_sections": [
+            "how-to/custom-docs-ui-assets.md :: Custom Docs UI Static Assets (Self-Hosting) > Self-hosting JavaScript and CSS for docs",
+        ],
+        "answer_key": [
+            "Download the Swagger UI files and serve them as static files",
+            "The docs UI can load its JavaScript and CSS from files you serve yourself",
+        ],
+    },
+    {
+        "number": 15289,
+        "gold_sections": [
+            "tutorial/query-param-models.md :: Query Parameter Models > Optional Query Parameter Models",
+        ],
+        "answer_key": [
+            "Declare the model parameter with | None and a default of None to make the group optional",
+            "If one field is sent, FastAPI requires both fields; a model without a default is still required",
+        ],
+    },
+    {
+        "number": 15132,
+        "gold_sections": [
+            "advanced/behind-a-proxy.md :: Behind a Proxy > Proxy with a stripped path prefix > Providing the `root_path`",
+        ],
+        "answer_key": [
+            "root_path is the ASGI mechanism for a path prefix that a proxy strips",
+            "The --root-path command line option provides that root_path",
         ],
     },
 ]
