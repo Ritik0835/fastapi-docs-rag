@@ -151,6 +151,36 @@ ITEMS = [
             "The --root-path command line option provides that root_path",
         ],
     },
+        {
+        "number": 13973,
+        "gold_sections": [
+            "tutorial/dependencies/index.md :: Dependencies > To `async` or not to `async`",
+        ],
+        "answer_key": [
+            "Dependencies can be written with async def or def",
+            "FastAPI handles sync and async dependencies in either kind of path operation",
+        ],
+    },
+    {
+        "number": 11991,
+        "gold_sections": [
+            "tutorial/dependencies/index.md :: Dependencies > To `async` or not to `async`",
+        ],
+        "answer_key": [
+            "Dependencies can be written with async def or def",
+            "FastAPI handles sync and async dependencies in either kind of path operation",
+        ],
+    },
+        {
+        "number": 11110,
+        "gold_sections": [
+            "async.md :: Concurrency and async / await > In a hurry?",
+        ],
+        "answer_key": [
+            "Blocking code inside an async def function blocks the event loop",
+            "Declare the path operation with def when the code it calls can't use await",
+        ],
+    },
 ]
 
 def main():
