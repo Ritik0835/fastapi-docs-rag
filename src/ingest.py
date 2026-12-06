@@ -152,15 +152,6 @@ def _overlap_units(units, overlap_words):
     return list(reversed(picked))
 
 
-def split_long_sections(body, min_words=250, max_words=400, overlap_words=50):
-    """Split a section on blank lines into roughly 250-400 word chunks."""
-    units = []
-    for unit in _paragraph_units(body):
-        units.extend(_split_oversized_unit(unit, max_words))
-    chunks = []
-    current = []
-    current_words = 0
-
 def _split_oversized_unit(unit, max_words):
     """Split one prose unit that is too big, on line boundaries."""
     if _is_code_unit(unit) or _word_count(unit) <= max_words:
