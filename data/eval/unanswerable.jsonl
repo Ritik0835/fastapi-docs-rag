@@ -1,0 +1,20 @@
+{"id": "unans-001", "question": "How do I use Ruby on Rails models with FastAPI routes?", "expected": "refuse"}
+{"id": "unans-002", "question": "How do I use Prisma as the ORM in a FastAPI project?", "expected": "refuse"}
+{"id": "unans-003", "question": "How do I use gRPC services alongside FastAPI endpoints?", "expected": "refuse"}
+{"id": "unans-004", "question": "How do I run Celery beat periodic schedules from FastAPI?", "expected": "refuse"}
+{"id": "unans-005", "question": "How do I use Pony ORM with FastAPI?", "expected": "refuse"}
+{"id": "unans-006", "question": "How do I use Spring Boot security filters in FastAPI?", "expected": "refuse"}
+{"id": "unans-007", "question": "How do I use Angular components inside FastAPI templates?", "expected": "refuse"}
+{"id": "unans-008", "question": "How do I deploy FastAPI to Google Cloud Run?", "expected": "refuse"}
+{"id": "unans-009", "question": "How do I deploy FastAPI on DigitalOcean App Platform?", "expected": "refuse"}
+{"id": "unans-010", "question": "How do I deploy FastAPI on Vercel?", "expected": "refuse"}
+{"id": "unans-011", "question": "How do I deploy FastAPI to Azure App Service with a custom domain?", "expected": "refuse"}
+{"id": "unans-012", "question": "How do I deploy FastAPI on Heroku with a Procfile?", "expected": "refuse"}
+{"id": "unans-013", "question": "How do I deploy FastAPI to Google Cloud Functions?", "expected": "refuse"}
+{"id": "unans-014", "question": "How do I deploy FastAPI on Netlify?", "expected": "refuse"}
+{"id": "unans-015", "question": "Does FastAPI cache responses automatically?", "expected": "refuse"}
+{"id": "unans-016", "question": "Does FastAPI have built-in per-user rate limiting?", "expected": "refuse"}
+{"id": "unans-017", "question": "Does FastAPI generate a CRUD admin panel automatically?", "expected": "refuse"}
+{"id": "unans-018", "question": "Does FastAPI include a built-in admin dashboard?", "expected": "refuse"}
+{"id": "unans-019", "question": "Does FastAPI run database migrations automatically?", "expected": "refuse"}
+{"id": "unans-020", "question": "Does FastAPI come with a built-in user registration form?", "expected": "refuse"}
