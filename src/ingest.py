@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path("data/raw")
-CHUNKS_PATH = Path("data/chunks.jsonl")
+from src.paths import CHUNKS_PATH
 MAX_WORDS = 400
 
 # split_long_sections() fills this so main() can report oversized code blocks.
@@ -330,7 +330,7 @@ def clean_text(text):
     return "\n".join(cleaned).strip()
 
 
-def build_chunks(root=ROOT):
+def build_chunks(root=ROOT, min_words=250, max_words=400, overlap_words=50, heading_prefix=True):
     """Build cited chunks from Markdown files; IDs are stable across runs."""
     global LARGE_CODE_BLOCKS
     LARGE_CODE_BLOCKS = []
@@ -351,8 +351,8 @@ def build_chunks(root=ROOT):
         for heading_path, body in sections:
             heading_path = heading_path or Path(source_path).stem
             section_key = f"{source_path} :: {heading_path}"
-            for part in split_long_sections(body):
-                text = f"{heading_path}\n\n{part}".strip()
+            for part in split_long_sections(body, min_words=min_words, max_words=max_words, overlap_words=overlap_words):
+                text = f"{heading_path}\n\n{part}".strip() if heading_prefix else part.strip()
                 chunks.append({
                     "chunk_id": f"{source_path}#{file_index}",
                     "section_key": section_key,

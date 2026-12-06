@@ -8,9 +8,7 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
-CHUNKS_PATH = Path("data/chunks.jsonl")
-EMBEDDINGS_PATH = Path("data/embeddings.npy")
-IDS_PATH = Path("data/embedding_ids.json")
+from src.paths import CHUNKS_PATH, EMBEDDINGS_PATH, IDS_PATH
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 # Model card instruction for short queries used to find long passages.
