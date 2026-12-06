@@ -3,3 +3,6 @@ row,config,method,n,hit@5,hit@5_count,hit@10,hit@10_count,mrr,p50_ms,p95_ms
 2,Dense only,dense,,0.8727,144 of 165,0.9212,152 of 165,0.7044,55.64,121.22
 3,Hybrid (RRF),hybrid,,0.897,148 of 165,0.9576,158 of 165,0.7378,98.21,130.94
 4,Hybrid plus reranker,hybrid_rerank,,0.8667,143 of 165,0.8667,143 of 165,0.7525,2583.01,2642.06
+5,"Hybrid plus reranker, ~150-word chunks",hybrid_rerank (size150),165,0.897,148 of 165,0.897,148 of 165,0.7694,2268.17,3365.56
+6,"Hybrid plus reranker, ~500-word chunks",hybrid_rerank (size500),165,0.8667,143 of 165,0.8667,143 of 165,0.753,2645.79,3044.06
+7,"Hybrid plus reranker, heading prefix off",hybrid_rerank (noprefix),165,0.8303,137 of 165,0.8303,137 of 165,0.6992,2620.49,2794.08
