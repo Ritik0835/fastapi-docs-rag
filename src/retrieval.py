@@ -129,3 +129,59 @@ def search(query, method, k):
         embeddings, ids = _get_dense_index()
         return dense_search(query, embeddings, ids, k, get_model())
     raise ValueError("method must be 'bm25' or 'dense'")
+
+
+# ---- Phase 5: hybrid search (RRF) and cross-encoder reranking ----
+
+RERANKER_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+_RERANKER = None
+
+
+def rrf(rankings, k=60):
+    """Fuse ranked lists of chunk IDs with reciprocal rank fusion. Higher score first."""
+    scores = {}
+    for ranked in rankings:
+        for rank, chunk_id in enumerate(ranked):
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (k + rank + 1)
+    return sorted(scores, key=scores.get, reverse=True)
+
+
+def hybrid_search(query, k=20):
+    """Fuse the top 50 BM25 results with the top 50 dense results."""
+    bm = search(query, "bm25", 50)
+    dn = search(query, "dense", 50)
+    return rrf([bm, dn])[:k]
+
+
+def _get_reranker():
+    global _RERANKER
+    if _RERANKER is None:
+        from sentence_transformers import CrossEncoder
+        _RERANKER = CrossEncoder(RERANKER_NAME)
+    return _RERANKER
+
+
+def _chunk_text_lookup():
+    if "text" not in _CACHE:
+        _CACHE["text"] = {c["chunk_id"]: c["text"] for c in load_chunks(CHUNKS_PATH)}
+    return _CACHE["text"]
+
+
+def rerank(query, chunk_ids, keep=5):
+    """Score (query, chunk) pairs with the cross-encoder and keep the best."""
+    texts = _chunk_text_lookup()
+    scores = _get_reranker().predict([(query, texts[c]) for c in chunk_ids], show_progress_bar=False)
+    order = sorted(range(len(chunk_ids)), key=lambda i: scores[i], reverse=True)
+    return [chunk_ids[i] for i in order[:keep]]
+
+
+def search_pipeline(query, method, k):
+    """Ablation entry point: 'bm25', 'dense', 'hybrid', or 'hybrid_rerank'."""
+    if method in ("bm25", "dense"):
+        return search(query, method, k)
+    if method == "hybrid":
+        return hybrid_search(query, k)
+    if method == "hybrid_rerank":
+        # Roadmap: score the top 20 fused candidates, keep the top 5.
+        return rerank(query, hybrid_search(query, 20), keep=5)
+    raise ValueError(f"unknown method: {method}")
