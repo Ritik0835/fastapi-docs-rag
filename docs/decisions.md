@@ -63,3 +63,11 @@
 - Alternatives rejected: No prefix at all. The card says v1.5 improves retrieval without an instruction and that skipping it causes only a slight degradation, but it still recommends the instruction for short-query-to-long-document retrieval, which is our case.
 - Reason: Follow the model card's explicit retrieval instruction; document chunks stay unprefixed as required. The prefix is kept in one named constant so it can be changed in an ablation.
 - Date: 2026-11-19
+
+
+## 10. Scoring: parent and child sections count as hits
+
+- Decision: a retrieved section is a hit if its key equals a gold key, or starts with the gold key followed by " > ". A child section of the gold section counts as a hit.
+- Reason: section keys are nested, so an answer can sit one level below the section the gold label names (for example, "Download the files" under "Self-hosting JavaScript and CSS"). Exact matching would count these as misses for both methods, unevenly.
+- Earlier numbers: the exact-match baseline (BM25 134/165, dense 143/165 hit@5) is kept in results/baseline_exact_match.json and recorded as superseded, not deleted.
+- Date: 2026-12-06
