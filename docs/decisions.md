@@ -71,3 +71,14 @@
 - Reason: section keys are nested, so an answer can sit one level below the section the gold label names (for example, "Download the files" under "Self-hosting JavaScript and CSS"). Exact matching would count these as misses for both methods, unevenly.
 - Earlier numbers: the exact-match baseline (BM25 134/165, dense 143/165 hit@5) is kept in results/baseline_exact_match.json and recorded as superseded, not deleted.
 - Date: 2026-12-06
+
+
+
+## 11. Abstention threshold: 0.5 on the top cross-encoder score
+
+- Decision: refuse when the top reranker score over the hybrid candidates is below 0.5.
+- Chosen on dev only: 5 of 10 unanswerable questions refused, 6 of 165 answerable questions refused by mistake.
+- Alternatives: 0.0 (3 of 10, 5 of 165) gives up two correct refusals for one fewer mistake. 1.0 (5 of 10, 8 of 165) is dominated by 0.5. 3.0 (7 of 10, 21 of 165) costs 15 mistakes for one more correct refusal.
+- Limits: the dev set has only 10 unanswerable questions, and the scores of answerable and unanswerable questions overlap. The threshold is an approximation, not a clean boundary.
+- Test set untouched: the unanswerable test questions are not used here and are reserved for the Phase 7 final run.
+- Date: 2026-12-06

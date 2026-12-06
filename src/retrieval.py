@@ -183,3 +183,13 @@ def search_pipeline(query, method, k):
         # Roadmap: score the top 20 fused candidates, keep the top 5.
         return rerank(query, hybrid_search(query, 20), keep=5)
     raise ValueError(f"unknown method: {method}")
+
+
+# ---- Phase 6: scores for abstention ----
+
+def rerank_scored(query, chunk_ids):
+    """Return (chunk_id, score) pairs sorted best first, scored by the cross-encoder."""
+    texts = _chunk_text_lookup()
+    scores = _get_reranker().predict([(query, texts[c]) for c in chunk_ids], show_progress_bar=False)
+    pairs = [(c, float(s)) for c, s in zip(chunk_ids, scores)]
+    return sorted(pairs, key=lambda p: p[1], reverse=True)

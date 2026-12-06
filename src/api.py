@@ -1,5 +1,4 @@
 # FastAPI endpoint: POST /ask returns a cited answer; GET /health reports status.
-
 import time
 
 import requests
@@ -7,13 +6,16 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from src.generate import answer_question
-from src.retrieval import CHUNKS_PATH, load_chunks, search
+from src.retrieval import CHUNKS_PATH, hybrid_search, load_chunks, rerank_scored
+
 
 app = FastAPI(title="FastAPI docs RAG")
 
 # Load chunks once at startup, keyed by ID for fast lookup.
 CHUNKS = {chunk["chunk_id"]: chunk for chunk in load_chunks(CHUNKS_PATH)}
 TOP_K = 5
+
+THRESHOLD = 0.5  # chosen on dev; see docs/decisions.md, decision 8
 
 
 class AskRequest(BaseModel):
@@ -28,9 +30,21 @@ def health():
 @app.post("/ask")
 def ask(request: AskRequest):
     start = time.perf_counter()
-    chunk_ids = search(request.question, "bm25", TOP_K)
-    chunks = [CHUNKS[chunk_id] for chunk_id in chunk_ids]
+    scored = rerank_scored(request.question, hybrid_search(request.question, 20))
+    top_score = scored[0][1]
 
+    if top_score < THRESHOLD:
+        return {
+            "answer": "I couldn't find this in the FastAPI docs.",
+            "refused": True,
+            "citations": [],
+            "citations_failed": False,
+            "top_score": round(top_score, 3),
+            "latency_ms": round((time.perf_counter() - start) * 1000, 1),
+	    "refusal_source": "threshold",
+        }
+
+    chunks = [CHUNKS[chunk_id] for chunk_id, _ in scored[:TOP_K]]
     try:
         result = answer_question(request.question, chunks)
     except (requests.RequestException, RuntimeError):
@@ -39,5 +53,7 @@ def ask(request: AskRequest):
             detail="The answer service is unavailable. Try again shortly.",
         )
 
+    result.setdefault("refusal_source", None)
+    result["top_score"] = round(top_score, 3)
     result["latency_ms"] = round((time.perf_counter() - start) * 1000, 1)
     return result

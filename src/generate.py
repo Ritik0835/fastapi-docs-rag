@@ -77,7 +77,7 @@ def answer_question(question, chunks):
     answer = call_llm(prompt)
 
     if is_refusal(answer):
-        return {"answer": REFUSAL, "refused": True, "citations": [], "citations_failed": False}
+        return {"answer": REFUSAL, "refused": True, "citations": [], "citations_failed": False, "refusal_source": "generator"}
 
     check = check_citations(answer, len(chunks))
     if not check["ok"]:
