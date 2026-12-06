@@ -177,10 +177,140 @@ ITEMS = [
             "async.md :: Concurrency and async / await > In a hurry?",
         ],
         "answer_key": [
-            "Blocking code inside an async def function blocks the event loop",
-            "Declare the path operation with def when the code it calls can't use await",
+            "If the library you call doesn't support await, declare the path operation with def, not async def",
+            "Use async def only when you use await or don't need to wait on anything",
         ],
     },
+	    {
+        "number": 11150,
+        "gold_sections": [
+            "tutorial/bigger-applications.md :: Bigger Applications - Multiple Files > Dependencies",        ],
+        "answer_key": [
+            "Dependencies can be added to an APIRouter",
+            "Dependencies on a router apply to all of its path operations",
+        ],
+    },
+    {
+        "number": 11170,
+        "gold_sections": [
+            "tutorial/schema-extra-example.md :: Declare Request Example Data > `examples` in JSON Schema - OpenAPI > `Body` with multiple `examples`",
+        ],
+        "answer_key": [
+            "Body can take multiple examples",
+            "The docs show a Body declaration with more than one named example",
+        ],
+    },
+    {
+        "number": 13566,
+        "gold_sections": [
+            "tutorial/query-param-models.md :: Query Parameter Models > Combine Parameter Models",
+        ],
+        "answer_key": [
+            "More than one query parameter model can be used in a path operation",
+            "The fields of each model become query parameters",
+        ],
+    },
+    {
+        "number": 13636,
+        "gold_sections": [
+            "tutorial/dependencies/index.md :: Dependencies > Share `Annotated` dependencies",
+        ],
+        "answer_key": [
+            "Depends goes inside Annotated, which keeps the type information",
+            "A type alias can hold Annotated[..., Depends(...)] and be reused",
+        ],
+    },
+    {
+        "number": 11987,
+        "gold_sections": [
+            "advanced/events.md :: Lifespan Events > Use Case",
+        ],
+        "answer_key": [
+            "Lifespan is for loading shared data, such as a machine learning model, once before serving",
+            "Loading that data at module top level runs even in simple tests, which is slow",
+        ],
+    },
+    {
+        "number": 11265,
+        "gold_sections": [
+            "advanced/custom-response.md :: Custom Response - HTML, Stream, File, others > JSON Responses",
+        ],
+        "answer_key": [
+            "Using a response model without response_class gives the maximum performance, according to the docs",
+            "A response class such as ORJSONResponse can be set for JSON responses",
+        ],
+    },
+    {
+        "number": 13621,
+        "gold_sections": [
+            "async.md :: Concurrency and async / await > Technical Details",
+        ],
+        "answer_key": [
+            "A path operation declared with def runs in an external threadpool",
+            "A dependency declared with def also runs in the threadpool",
+        ],
+    },
+    {
+        "number": 13484,
+        "gold_sections": [
+            "advanced/testing-events.md :: Testing Events: lifespan and startup - shutdown",
+        ],
+        "answer_key": [
+            "Use TestClient in a with statement to run the lifespan in tests",
+            "The deprecated startup and shutdown events also run when TestClient is used this way",
+        ],
+    },
+    {
+        "number": 13261,
+        "gold_sections": [
+            "advanced/response-directly.md :: Return a Response Directly > How a Response Model Works",
+        ],
+        "answer_key": [
+            "A Response returned directly is not validated against response_model",
+            "The response model applies only when FastAPI builds the response",
+        ],
+    },
+    {
+        "number": 14151,
+        "gold_sections": [
+            "tutorial/dependencies/dependencies-with-yield.md :: Dependencies with yield > Early exit and `scope`",
+        ],
+        "answer_key": [
+            "With scope='function', the exit code runs before the response is sent",
+            "By default, the exit code runs after the response is sent",
+        ],
+    },
+    {
+        "number": 13638,
+        "gold_sections": [
+            "tutorial/background-tasks.md :: Background Tasks > Using `BackgroundTasks`",
+        ],
+        "answer_key": [
+            "Background tasks run after the response is sent",
+            "A task is added with background_tasks.add_task",
+        ],
+    },
+    {
+        "number": 13029,
+        "gold_sections": [
+            "advanced/events.md :: Lifespan Events > Lifespan",
+        ],
+        "answer_key": [
+            "The lifespan can yield a state dictionary",
+            "The state is available to requests through request.state",
+        ],
+    },
+    {
+        "number": 13243,
+        "gold_sections": [
+            "tutorial/body-fields.md :: Body - Fields > Import `Field`",
+        ],
+        "answer_key": [
+            "Field adds validation and metadata to model attributes",
+            "Field is imported from pydantic",
+        ],
+    },
+
 ]
 
 def main():
