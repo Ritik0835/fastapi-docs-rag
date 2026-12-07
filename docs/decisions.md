@@ -82,3 +82,16 @@
 - Limits: the dev set has only 10 unanswerable questions, and the scores of answerable and unanswerable questions overlap. The threshold is an approximation, not a clean boundary.
 - Test set untouched: the unanswerable test questions are not used here and are reserved for the Phase 7 final run.
 - Date: 2026-12-06
+
+
+## 12. Phase 6 dev evaluation: results and interpretation
+
+- Run: live /ask endpoint, threshold 0.5 plus generator refusal, 175 dev questions, 0 upstream errors at completion. Records came from several retries; errors were rate limits (HTTP 429), not model failures.
+- Answerable (165): 11 false refusals (6 by threshold, 5 by generator).
+- Unanswerable (10): 9 correct refusals (5 by threshold, 4 by generator), 1 missed.
+- Citation failures among answered: 3 of 155 at the first run. On rerun, two of three passed; one (syn-253) was correct but cited nothing, and the docs do not state the return type, so it is unsupported.
+- Variance: unans-019 flipped between runs (answered once, refused once), and the rerun of syn-092 and syn-234 passed their citation checks. Temperature 0 does not guarantee identical output across calls.
+- Interpretation: the threshold alone catches about half of unanswerable questions. The generator's own refusal catches part of the rest, but it also refuses about 5 answerable questions the docs cover. Refusal behavior depends on both checks.
+- Limits: 10 unanswerable dev questions, so one miss is 10 points. Runs are not a single clean pass.
+- Test set: untouched; reserved for the Phase 7 final run.
+- Date: 2026-12-06
