@@ -95,3 +95,13 @@
 - Limits: 10 unanswerable dev questions, so one miss is 10 points. Runs are not a single clean pass.
 - Test set: untouched; reserved for the Phase 7 final run.
 - Date: 2026-12-06
+
+
+## 13. Judge calibration: not adopted
+
+- Judge: qwen/qwen3.8-27b, different family from the generator (gpt-oss-120b).
+- Result: 4 of 10 agreement with hand labels (small sample).
+- Causes: the judge answered "Partly" on 4 refusal items, which the rubric does not allow; it marked one refusal (hard-029) Correct where the hand label was Wrong; it marked one answer (hard-009) Partly where claim checks found all claims supported.
+- Decision: the judge is not used to grade results. Answer quality is reported from the Phase 6 live run and hand checks.
+- Hand labels were fixed before the judge ran and were not changed afterward.
+- Date: 2026-12-06

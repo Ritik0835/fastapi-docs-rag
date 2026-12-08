@@ -1,0 +1,11 @@
+id,hand,judge,match,judge_raw
+hard-001,Wrong,Partly,False,Partly
+hard-002,Wrong,Wrong,True,Wrong
+hard-003,Correct,Correct,True,Correct
+hard-006,Correct,Correct,True,Correct
+hard-009,Correct,Partly,False,Partly
+hard-013,Correct,Correct,True,Correct
+hard-022,Correct,Partly,False,Partly
+hard-024,Wrong,Partly,False,Partly
+hard-025,Wrong,Partly,False,Partly
+hard-029,Wrong,Correct,False,Correct
