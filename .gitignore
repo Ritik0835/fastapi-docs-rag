@@ -37,3 +37,10 @@ data/raw/**/*.css
 # macOS metadata
 .DS_Store
 data/variants/
+
+
+# Generated artifacts (large, reproducible)
+data/variants/
+results/hard_candidates.json
+results/discussion_candidates.json
+.env
