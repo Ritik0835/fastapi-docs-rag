@@ -13,7 +13,7 @@ app = FastAPI(title="FastAPI docs RAG")
 
 # Load chunks once at startup, keyed by ID for fast lookup.
 CHUNKS = {chunk["chunk_id"]: chunk for chunk in load_chunks(CHUNKS_PATH)}
-TOP_K = 5
+TOP_K = 8
 
 THRESHOLD = 0.5  # chosen on dev; see docs/decisions.md, decision 8
 

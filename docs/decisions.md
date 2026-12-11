@@ -105,3 +105,16 @@
 - Decision: the judge is not used to grade results. Answer quality is reported from the Phase 6 live run and hand checks.
 - Hand labels were fixed before the judge ran and were not changed afterward.
 - Date: 2026-12-06
+
+
+
+## 14. Generator context: top 8 passages instead of top 5
+
+- Decision: pass the top 8 reranked passages to the generator (`TOP_K = 8` in `src/api.py`).
+- Reason: failure analysis showed most false refusals came from the gold section ranking 6th to 8th after the reranker. Those sections never reached the generator at top 5.
+- Result on dev (165 answerable, 10 unanswerable):
+  - Top 5: 11 false refusals, 9 of 10 correct refusals, 3 citation failures.
+  - Top 8: 7 false refusals, 10 of 10 correct refusals, 3 citation failures.
+- Cost: more tokens per question, so each answer uses more of the free-tier budget.
+- Test set: not used for this decision.
+- Date: 2026-12-07
