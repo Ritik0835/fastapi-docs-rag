@@ -55,7 +55,7 @@
     "question": "How can I stream an in‑memory image with FastAPI using a generator and ensure the temporary file‑like object is properly closed after the response?",
     "refused": false,
     "refusal_source": null,
-    "citations_failed": false,
+    "citations_failed": true,
     "top_score": 2.842,
     "error": null
   },
@@ -155,7 +155,7 @@
     "question": "Why is the data for FastAPI Experts, Top Contributors, and Top Translation Reviewers no longer being updated?",
     "refused": false,
     "refusal_source": null,
-    "citations_failed": false,
+    "citations_failed": true,
     "top_score": 5.37,
     "error": null
   },
@@ -333,8 +333,8 @@
     "id": "syn-066",
     "group": "answerable",
     "question": "Can I use the same Pydantic model objects from a FastAPI request directly for database operations and then return them to the client without additional conversion?",
-    "refused": true,
-    "refusal_source": "generator",
+    "refused": false,
+    "refusal_source": null,
     "citations_failed": false,
     "top_score": 4.85,
     "error": null
@@ -493,8 +493,8 @@
     "id": "syn-089",
     "group": "answerable",
     "question": "How can I install pytest with uv and run my FastAPI project's tests using a single command?",
-    "refused": true,
-    "refusal_source": "generator",
+    "refused": false,
+    "refusal_source": null,
     "citations_failed": false,
     "top_score": 6.066,
     "error": null
@@ -543,8 +543,8 @@
     "id": "syn-096",
     "group": "answerable",
     "question": "How do I create a custom FastAPI response (e.g., HTML or binary) and what arguments can I provide to the Response class?",
-    "refused": true,
-    "refusal_source": "generator",
+    "refused": false,
+    "refusal_source": null,
     "citations_failed": false,
     "top_score": 6.533,
     "error": null
@@ -643,8 +643,8 @@
     "id": "syn-119",
     "group": "answerable",
     "question": "How do I instantiate a new Pydantic model using the data from another model and also include additional fields?",
-    "refused": true,
-    "refusal_source": "generator",
+    "refused": false,
+    "refusal_source": null,
     "citations_failed": false,
     "top_score": 4.452,
     "error": null
@@ -683,8 +683,8 @@
     "id": "syn-137",
     "group": "answerable",
     "question": "Do I need to wrap a simple optional query parameter in `Query()` when my endpoint also accepts a request body?",
-    "refused": true,
-    "refusal_source": "generator",
+    "refused": false,
+    "refusal_source": null,
     "citations_failed": false,
     "top_score": 2.883,
     "error": null
@@ -1165,7 +1165,7 @@
     "question": "How can I set up a FastAPI docs route that uses my own CDN URLs for the Swagger UI JavaScript and CSS files?",
     "refused": false,
     "refusal_source": null,
-    "citations_failed": true,
+    "citations_failed": false,
     "top_score": 6.639,
     "error": null
   },
@@ -1265,7 +1265,7 @@
     "question": "What type of objects are returned by FastAPI’s `Query`, `Path`, and `Body` functions?",
     "refused": false,
     "refusal_source": null,
-    "citations_failed": true,
+    "citations_failed": false,
     "top_score": 6.543,
     "error": null
   },
@@ -1583,8 +1583,8 @@
     "id": "hard-012",
     "group": "answerable",
     "question": "How to show subrouter /docs? How to use local swagger-ui js files?",
-    "refused": false,
-    "refusal_source": null,
+    "refused": true,
+    "refusal_source": "generator",
     "citations_failed": false,
     "top_score": 3.803,
     "error": null
@@ -1743,8 +1743,8 @@
     "id": "unans-019",
     "group": "unanswerable",
     "question": "Does FastAPI run database migrations automatically?",
-    "refused": false,
-    "refusal_source": null,
+    "refused": true,
+    "refusal_source": "generator",
     "citations_failed": false,
     "top_score": 2.927,
     "error": null
