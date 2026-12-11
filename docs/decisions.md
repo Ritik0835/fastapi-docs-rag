@@ -65,7 +65,7 @@
 - Date: 2026-11-19
 
 
-## 10. Scoring: parent and child sections count as hits
+## 10. Scoring
 
 - Decision: a retrieved section is a hit if its key equals a gold key, or starts with the gold key followed by " > ". A child section of the gold section counts as a hit.
 - Reason: section keys are nested, so an answer can sit one level below the section the gold label names (for example, "Download the files" under "Self-hosting JavaScript and CSS"). Exact matching would count these as misses for both methods, unevenly.
@@ -74,7 +74,7 @@
 
 
 
-## 11. Abstention threshold: 0.5 on the top cross-encoder score
+## 11. Abstention threshold
 
 - Decision: refuse when the top reranker score over the hybrid candidates is below 0.5.
 - Chosen on dev only: 5 of 10 unanswerable questions refused, 6 of 165 answerable questions refused by mistake.
