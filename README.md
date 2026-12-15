@@ -46,3 +46,7 @@ See `docs/decisions.md`. The important ones: the child-section scoring rule (dec
 ## Reproduce
 
 [Exact commands for ingest, evaluation, and running the API, added in Phase 9.]
+
+### Held-out test (175 questions, run once)
+
+held-out test: 175 of 175 scored, 0 errors. False refusals: 8 of 165 answerable. Correct refusals: 10 of 10 unanswerable. Citation status and refusal source are known for 56 of 175 records; the other 119 were recovered from run logs, which recorded refusal and errors but not those fields.

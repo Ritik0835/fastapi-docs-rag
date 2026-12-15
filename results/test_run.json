@@ -1,0 +1,1458 @@
+[
+  {
+    "id": "hard-004",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-008",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-011",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-014",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-015",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-016",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-017",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-018",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-019",
+    "group": "answerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-020",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-021",
+    "group": "answerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-023",
+    "group": "answerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-026",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-028",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "hard-030",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-001",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-002",
+    "group": "answerable",
+    "question": "How can I define a default maximum request body size for a FastAPI router and then override that limit for specific path operations or mounted apps?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-003",
+    "group": "answerable",
+    "question": "Why should the requirements file be copied and installed before adding the rest of the application code in a Dockerfile?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-004",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-006",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-007",
+    "group": "answerable",
+    "question": "How do I start a FastAPI application with several worker processes using the command line?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-009",
+    "group": "answerable",
+    "question": "Why did the creators choose to make FastAPI a micro‑framework that can be combined with various tools, similar to Flask?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-013",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-017",
+    "group": "answerable",
+    "question": "How can I ensure that a JWT I receive was created by my application and hasn't been modified?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-024",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-025",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-026",
+    "group": "answerable",
+    "question": "Is there a single command I can use to deploy my FastAPI app to FastAPI Cloud?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-027",
+    "group": "answerable",
+    "question": "What Flask extension integrates request parsing, data validation, and automatic OpenAPI schema generation?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-032",
+    "group": "answerable",
+    "question": "How can I share common fields across multiple FastAPI models without duplicating code?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-034",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-037",
+    "group": "answerable",
+    "question": "How can I run multiple FastAPI/Uvicorn workers while keeping only one component listening on the public IP and port?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-038",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-039",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-040",
+    "group": "answerable",
+    "question": "Can I use FastAPI’s response_model_include or response_model_exclude to return only certain fields from a Pydantic model, and is it okay to provide a list (or tuple) instead of a set for these parameters?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-042",
+    "group": "answerable",
+    "question": "How can I run a FastAPI application locally behind Traefik with a stripped path prefix like /api/v1?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-046",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-047",
+    "group": "answerable",
+    "question": "Why did the creator decide to develop FastAPI rather than rely on existing frameworks and plugins?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-050",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-051",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-052",
+    "group": "answerable",
+    "question": "How can I set a custom response class for a FastAPI route so that the generated OpenAPI documentation includes the correct media type?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-053",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-057",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-058",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-059",
+    "group": "answerable",
+    "question": "In FastAPI 0.118.0, when a route returns a StreamingResponse, does the cleanup code of a `yield`‑based dependency run before the response is sent or only after it finishes sending?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-060",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-061",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-065",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-067",
+    "group": "answerable",
+    "question": "How can I return a custom Response from a FastAPI endpoint and still have the OpenAPI docs show it as an HTML response?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-069",
+    "group": "answerable",
+    "question": "Which library does FastAPI rely on for handling data validation, serialization, and generating JSON Schema documentation?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-073",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-075",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-076",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-079",
+    "group": "answerable",
+    "question": "How can I include dependencies in a FastAPI route decorator so they run but don’t appear as unused parameters in the endpoint function?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-082",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-093",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-095",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-102",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-103",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-106",
+    "group": "answerable",
+    "question": "Why should I copy the requirements.txt file into the Docker image before adding the rest of the application code when building a FastAPI container?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-108",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-109",
+    "group": "answerable",
+    "question": "How can I generate a full absolute URL to a FastAPI endpoint inside a Jinja template using the same arguments as the path operation function?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-110",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-111",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-112",
+    "group": "answerable",
+    "question": "Can FastAPI handle multiple body parameters in a single endpoint even though an HTTP request can only contain one body?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-113",
+    "group": "answerable",
+    "question": "Which JavaScript and CSS files should I download and put in my project's static directory to self‑host the Swagger UI and ReDoc documentation pages?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-115",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-116",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-117",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-118",
+    "group": "answerable",
+    "question": "Should HTTPS be configured inside the FastAPI Docker image, or can it be managed externally by another service?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-120",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-121",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-123",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-124",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-125",
+    "group": "answerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-126",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-128",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-129",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-130",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-131",
+    "group": "answerable",
+    "question": "How can I return extra fields from a FastAPI endpoint while still having FastAPI filter the response to only the fields defined in the response model and retain proper type‑checking support?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-132",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-133",
+    "group": "answerable",
+    "question": "How do I import the `items` and `users` routers in `app/main.py`, and what’s the difference between using a leading dot versus the full package path?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-134",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-135",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-140",
+    "group": "answerable",
+    "question": "Why does FastAPI choose to use the OpenAPI standard and provide Swagger UI and ReDoc for its automatic API documentation?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-141",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-143",
+    "group": "answerable",
+    "question": "What are the risks of manually starting a FastAPI app with `fastapi run` on a remote server when the connection is lost or the server restarts?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-144",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-145",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-148",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-150",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-153",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-154",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-155",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-159",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-160",
+    "group": "answerable",
+    "question": "How does FastAPI serialize Python datetime objects (like `datetime.datetime` and `datetime.date`) when they appear in request or response bodies?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-161",
+    "group": "answerable",
+    "question": "How do I create a Pydantic model for updating a hero where every field (including secret_name) is optional?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-164",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-166",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-167",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-168",
+    "group": "answerable",
+    "question": "How do I include a custom title and description for a query parameter so it shows up in FastAPI’s generated OpenAPI documentation?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-170",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-172",
+    "group": "answerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-173",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-175",
+    "group": "answerable",
+    "question": "How do I create a FastAPI PUT endpoint that accepts a JSON body defined with a Pydantic model?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-178",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-179",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-180",
+    "group": "answerable",
+    "question": "How can I define optional fields in a FastAPI request‑body model using Pydantic?",
+    "refused": true,
+    "refusal_source": "generator",
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-181",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-183",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-184",
+    "group": "answerable",
+    "question": "How does a TLS termination proxy use SNI to select the appropriate certificate when multiple domains share the same IP address and port 443?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-187",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-189",
+    "group": "answerable",
+    "question": "What’s the best way to read a file‑like object in a FastAPI route without blocking the event loop?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-193",
+    "group": "answerable",
+    "question": "How does FastAPI treat function arguments that aren't part of the path—are they interpreted as query parameters and automatically converted to the declared Python types?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-195",
+    "group": "answerable",
+    "question": "What existing library inspired FastAPI’s automatic validation of incoming request data?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-197",
+    "group": "answerable",
+    "question": "What format should the `scope` form field use when sending multiple OAuth2 scopes in a request?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-200",
+    "group": "answerable",
+    "question": "How can I obtain the client’s IP address inside a FastAPI endpoint while still using regular path parameters?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-201",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-204",
+    "group": "answerable",
+    "question": "How does using async/await let a program pause its work while waiting for a slow operation (like burger preparation) without blocking other tasks?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-205",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-206",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-207",
+    "group": "answerable",
+    "question": "When does a dependency that uses `yield` release its slot in FastAPI’s concurrency limit, and how does the dependency’s scope affect that timing?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": true,
+    "error": null
+  },
+  {
+    "id": "syn-210",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-216",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-217",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-221",
+    "group": "answerable",
+    "question": "How can I configure FastAPI/Uvicorn to run multiple worker processes so it can use all CPU cores?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-222",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-224",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-225",
+    "group": "answerable",
+    "question": "Can I pass an instance of a class to FastAPI’s Depends and have FastAPI invoke it with arguments just like a regular function?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-226",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-227",
+    "group": "answerable",
+    "question": "How do I include a callback URL parameter and register callbacks in a FastAPI path operation?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-231",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-232",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-235",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-236",
+    "group": "answerable",
+    "question": "How can FastAPI combine async request handling with parallel processing for CPU‑intensive machine‑learning workloads?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-237",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-238",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-239",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-240",
+    "group": "answerable",
+    "question": "Does “server” in the FastAPI documentation refer to the remote machine, the program running on it, or both?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-244",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-248",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-252",
+    "group": "answerable",
+    "question": "How can I declare a cookie parameter in a FastAPI endpoint, and why doesn’t the Swagger UI send the cookie value when I try the request?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-255",
+    "group": "answerable",
+    "question": "How can I hash passwords, verify them, and prevent timing attacks during user authentication in FastAPI?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-256",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-258",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-259",
+    "group": "answerable",
+    "question": "How do I include an additional response with a custom status code and a Pydantic model in a FastAPI endpoint’s OpenAPI schema?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-260",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-263",
+    "group": "answerable",
+    "question": "How does the `--root-path` option affect the responses of a FastAPI app when it’s accessed directly versus through a Traefik proxy with a path prefix?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-264",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-267",
+    "group": "answerable",
+    "question": "How can I add a JSON Schema to a FastAPI endpoint’s OpenAPI documentation when the request body is sent as YAML rather than JSON?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-268",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-273",
+    "group": "answerable",
+    "question": "How can I start a FastAPI server and provide custom settings like `ADMIN_EMAIL` and `APP_NAME` via environment variables in Bash or PowerShell?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-274",
+    "group": "answerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-275",
+    "group": "answerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-276",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-277",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-279",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-280",
+    "group": "answerable",
+    "question": "How can I reuse a dependency defined with `Annotated` across multiple FastAPI path operations without duplicating the full type annotation each time?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-281",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-285",
+    "group": "answerable",
+    "question": "How do I use FastAPI's FileResponse to stream a file from an endpoint, and what parameters can I set for it?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-289",
+    "group": "answerable",
+    "question": "Can I nest one APIRouter inside another and still have routes added later show up in the main FastAPI app and its OpenAPI docs?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-290",
+    "group": "answerable",
+    "question": "How do I supply things like secret keys or database URLs to a FastAPI application without hard‑coding them in the code?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-291",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-292",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "syn-294",
+    "group": "answerable",
+    "question": "What response does FastAPI give (status code and headers) when a request lacks the required Basic Auth credentials?",
+    "refused": false,
+    "refusal_source": null,
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "syn-297",
+    "group": "answerable",
+    "refused": false,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "unans-004",
+    "group": "unanswerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "unans-009",
+    "group": "unanswerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "unans-010",
+    "group": "unanswerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "unans-011",
+    "group": "unanswerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "unans-013",
+    "group": "unanswerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "unans-015",
+    "group": "unanswerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "unans-016",
+    "group": "unanswerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "unans-017",
+    "group": "unanswerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  },
+  {
+    "id": "unans-018",
+    "group": "unanswerable",
+    "question": "Does FastAPI include a built-in admin dashboard?",
+    "refused": true,
+    "refusal_source": "generator",
+    "citations_failed": false,
+    "error": null
+  },
+  {
+    "id": "unans-020",
+    "group": "unanswerable",
+    "refused": true,
+    "refusal_source": "unknown",
+    "citations_failed": "unknown",
+    "error": null
+  }
+]
