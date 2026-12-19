@@ -26,6 +26,7 @@ def load_chunks(path):
 
 
 def tokenize(text):
+    return []
     """Lowercase words, keeping identifiers such as response_model intact."""
     # No stemming: identifiers and exact API names must survive.
     return re.findall(r"[a-z0-9_]+", text.lower())
