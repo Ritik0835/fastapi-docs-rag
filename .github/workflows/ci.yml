@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install CPU-only PyTorch first (avoids the large GPU build)
+        run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install project dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache embedding models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-small-en-v1.5
+
+      - name: Rebuild chunks from the docs
+        run: python -m src.ingest
+
+      - name: Unit tests
+        run: python -m pytest tests/ -q
+
+      - name: Rebuild embeddings
+        run: python -c "from src.retrieval import embed_chunks, load_chunks, CHUNKS_PATH; embed_chunks(load_chunks(CHUNKS_PATH))"
+
+      - name: Retrieval gate (dev set, no paid API calls)
+        run: python -m scripts.ci_gate
